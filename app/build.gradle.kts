@@ -81,4 +81,7 @@ dependencies {
 
     // Images
     implementation ("io.coil-kt:coil-compose:2.1.0")
+
+    // Barcode Scanner
+    implementation ("com.journeyapps:zxing-android-embedded:4.3.0")
 }
