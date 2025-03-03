@@ -8,26 +8,39 @@ import retrofit2.converter.gson.GsonConverterFactory
 import retrofit2.http.GET
 import retrofit2.http.Path
 
-const val BASE_URL = "https://world.openfoodfacts.org/"
 
 data class ProductResponse(
-    val code: String,
-    val product: Map<String, Any>?,
     val status: Int,
-    val status_verbose: String
+    val product: ProductDetails
 )
 
-interface OpenFoodFactsApi{
+data class ProductDetails(
+    val product_name: String? = null,
+    val packaging: String? = null,
+    val ingredients_text_fr: String? = null,
+    val image_url: String? = null
+)
+
+interface OpenFoodFactsApi {
     @GET("api/v2/product/{barcode}")
-    suspend fun getProduct(@Path("barcode") barcode:String ): ProductResponse
+    suspend fun getProduct(@Path("barcode") barcode: String): ProductResponse
 }
 
 object RetrofitInstance {
-    val api: OpenFoodFactsApi by lazy {
-        Retrofit.Builder()
-            .baseUrl("https://world.openfoodfacts.org/")
-            .addConverterFactory(GsonConverterFactory.create())
-            .build()
-            .create(OpenFoodFactsApi::class.java)
+
+    val loggingInterceptor = HttpLoggingInterceptor().apply {
+        level = HttpLoggingInterceptor.Level.BODY
     }
+
+    val client = OkHttpClient.Builder()
+        .addInterceptor(loggingInterceptor)
+        .build()
+
+    val retrofit = Retrofit.Builder()
+        .baseUrl("https://world.openfoodfacts.org/")
+        .client(client)
+        .addConverterFactory(GsonConverterFactory.create())
+        .build()
+
+    val api = retrofit.create(OpenFoodFactsApi::class.java)
 }

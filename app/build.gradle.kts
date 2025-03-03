@@ -78,4 +78,7 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(platform(libs.androidx.compose.bom))
+
+    // Images
+    implementation ("io.coil-kt:coil-compose:2.1.0")
 }
