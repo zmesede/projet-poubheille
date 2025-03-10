@@ -1,0 +1,87 @@
+package com.example.poubelle
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Scaffold
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
+import androidx.navigation.compose.rememberNavController
+import androidx.compose.material.BottomNavigation
+import androidx.compose.material.BottomNavigationItem
+import androidx.compose.material.Icon
+import androidx.compose.material.Text
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Settings
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import com.example.poubelle.views.FavouriteView
+import com.example.poubelle.views.HomeView
+import com.example.poubelle.views.SettingsView
+
+@Composable
+fun Navigation(
+    isDarkTheme: Boolean,
+    onThemeUpdated: (Boolean) -> Unit
+) {
+    val navController = rememberNavController()
+
+    Scaffold(
+        bottomBar = {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(80.dp)
+                    .background(Color(ContextCompat.getColor(LocalContext.current, R.color.purple_700)))
+            ) {
+                BottomNavigation(
+                    modifier = Modifier.height(80.dp),
+                    backgroundColor = Color(ContextCompat.getColor(LocalContext.current, R.color.purple_700))
+                ) {
+                    BottomNavigationItem(
+                        icon = { Icon(Icons.Default.Home, "HomeMenu") },
+                        label = { Text("Home") },
+                        selected = false,
+                        onClick = { navController.navigate("HomePage") }
+                    )
+                    BottomNavigationItem(
+                        icon = { Icon(Icons.Default.Favorite, "Favourite") },
+                        label = { Text("Favourite") },
+                        selected = false,
+                        onClick = { navController.navigate("FavouritePage") }
+                    )
+                    BottomNavigationItem(
+                        icon = { Icon(Icons.Default.Settings, "Settings") },
+                        label = { Text("Settings") },
+                        selected = false,
+                        onClick = { navController.navigate("SettingsPage") }
+                    )
+                }
+            }
+        }
+    ) { paddingValues ->
+        NavHost(
+            navController = navController,
+            startDestination = "HomePage",
+            modifier = Modifier.padding(paddingValues)
+        ) {
+            composable("HomePage") {
+                HomeView(navController = navController)
+            }
+            composable("FavouritePage") {
+                FavouriteView(navController = navController)
+            }
+            composable("SettingsPage") {
+                SettingsView(isDarkTheme = isDarkTheme, onThemeUpdated = onThemeUpdated)
+            }
+        }
+    }
+}
