@@ -15,14 +15,16 @@ import androidx.core.content.ContextCompat
 import androidx.navigation.compose.rememberNavController
 import androidx.compose.material.BottomNavigation
 import androidx.compose.material.BottomNavigationItem
-import androidx.compose.material.Icon
-import androidx.compose.material.Text
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import com.example.poubelle.views.CameraView
 import com.example.poubelle.views.FavouriteView
 import com.example.poubelle.views.HomeView
 import com.example.poubelle.views.SettingsView
@@ -46,6 +48,12 @@ fun Navigation(
                     modifier = Modifier.height(80.dp),
                     backgroundColor = Color(ContextCompat.getColor(LocalContext.current, R.color.purple_700))
                 ) {
+                    BottomNavigationItem(
+                        icon = { Icon(Icons.Default.Search,"Search")},
+                        label = { Text("New")},
+                        selected = false,
+                        onClick = { navController.navigate("NewPage")}
+                    )
                     BottomNavigationItem(
                         icon = { Icon(Icons.Default.Home, "HomeMenu") },
                         label = { Text("Home") },
@@ -81,6 +89,9 @@ fun Navigation(
             }
             composable("SettingsPage") {
                 SettingsView(isDarkTheme = isDarkTheme, onThemeUpdated = onThemeUpdated)
+            }
+            composable("NewPage") {
+                CameraView()
             }
         }
     }

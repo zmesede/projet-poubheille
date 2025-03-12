@@ -55,12 +55,12 @@ fun PoubelleTheme(
         else -> LightColorScheme
     }
     val systemUiController = rememberSystemUiController()
-    val useDarkIcons = colorScheme.background.luminance() > 0.5 // Si clair, on met des icônes sombres
+    val useDarkIcons = colorScheme.background.luminance() > 0.5
 
     SideEffect {
         systemUiController.setSystemBarsColor(
-            color = colorScheme.background, // Fond de la barre = fond de l’app
-            darkIcons = useDarkIcons // Icônes foncées si fond clair, sinon blanches
+            color = colorScheme.background,
+            darkIcons = useDarkIcons
         )
     }
 
