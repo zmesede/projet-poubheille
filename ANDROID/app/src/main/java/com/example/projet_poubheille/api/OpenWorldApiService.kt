@@ -37,7 +37,7 @@ object RetrofitInstance {
         .build()
 
     val retrofit = Retrofit.Builder()
-        .baseUrl("https://world.openfoodfacts.org/")
+        .baseUrl("http:/10.222.11.138:8080/")
         .client(client)
         .addConverterFactory(GsonConverterFactory.create())
         .build()

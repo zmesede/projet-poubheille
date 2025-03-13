@@ -1,13 +1,13 @@
-package com.projet.DropN.GoSpringAPI;
+    package com.projet.DropN.GoSpringAPI;
 
-import lombok.AllArgsConstructor;
-import lombok.Data;
+    import lombok.AllArgsConstructor;
+    import lombok.Data;
 
-@Data
-@AllArgsConstructor
-public class ProductDTO {
-    private String name;
-    private String imageUrl;
-    private String ingredients;
-    private String packaging;
-}
+    @Data
+    @AllArgsConstructor
+    public class ProductDTO {
+        private String name;
+        private String imageUrl;
+        private String ingredients;
+        private String packaging;
+    }
