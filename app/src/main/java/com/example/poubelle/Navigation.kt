@@ -49,26 +49,26 @@ fun Navigation(
                     backgroundColor = Color(ContextCompat.getColor(LocalContext.current, R.color.purple_700))
                 ) {
                     BottomNavigationItem(
-                        icon = { Icon(Icons.Default.Search,"Search")},
-                        label = { Text("New")},
+                        icon = { Icon(Icons.Default.Search,"Search", tint = Color.White)},
+                        label = { Text("New", color = Color.White)},
                         selected = false,
                         onClick = { navController.navigate("NewPage")}
                     )
                     BottomNavigationItem(
-                        icon = { Icon(Icons.Default.Home, "HomeMenu") },
-                        label = { Text("Home") },
+                        icon = { Icon(Icons.Default.Home, "HomeMenu", tint = Color.White) },
+                        label = { Text("Home", color = Color.White) },
                         selected = false,
                         onClick = { navController.navigate("HomePage") }
                     )
                     BottomNavigationItem(
-                        icon = { Icon(Icons.Default.Favorite, "Favourite") },
-                        label = { Text("Favourite") },
+                        icon = { Icon(Icons.Default.Favorite, "Favourite", tint = Color.White) },
+                        label = { Text("Favourite", color = Color.White) },
                         selected = false,
                         onClick = { navController.navigate("FavouritePage") }
                     )
                     BottomNavigationItem(
-                        icon = { Icon(Icons.Default.Settings, "Settings") },
-                        label = { Text("Settings") },
+                        icon = { Icon(Icons.Default.Settings, "Settings", tint = Color.White) },
+                        label = { Text("Settings", color = Color.White) },
                         selected = false,
                         onClick = { navController.navigate("SettingsPage") }
                     )
