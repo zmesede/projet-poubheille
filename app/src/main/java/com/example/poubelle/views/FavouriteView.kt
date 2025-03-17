@@ -28,77 +28,79 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import androidx.compose.ui.platform.LocalContext
-
+import androidx.compose.ui.unit.sp
 
 
 @Composable
 fun FavouriteView(
-    navController: NavController
-){
+    navController: NavController,
+    isDarkTheme: Boolean
+
+
+    ) {
     val context = LocalContext.current
+    var selectedBox by remember { mutableStateOf(0) }
     var showDialog by remember { mutableStateOf(false) }
-   Box( modifier = Modifier.fillMaxSize()
-   ){
-       Row(
-           modifier = Modifier
-               .fillMaxWidth()
-               .height(300.dp)
-               .align(Alignment.BottomCenter)
-               .padding(20.dp)
-           ,
-           horizontalArrangement = Arrangement.spacedBy(16.dp)
-       ) {
-           Box(
-               modifier = Modifier
-                   .weight(1f)
-                   .fillMaxHeight()
-                   .border(3.dp,Color.Red)
-                   .clickable {
-                       showDialog = true
-                   }
-           )
-           Box(
-               modifier = Modifier
-                   .weight(1f)
-                   .fillMaxHeight()
-                   .border(3.dp,Color.Green)
-                   .clickable {
-                       showDialog = true
-                   }
-           )
-           Box(
-               modifier = Modifier
-                   .weight(1f)
-                   .fillMaxHeight()
-                   .border(3.dp,Color.Blue)
-                   .clickable {
-                       showDialog = true
-                   }
-           )
-       }
-   }
-    if (showDialog) {
-        AlertDialog(
-            onDismissRequest = { showDialog = false },
-            title = { Text("Options pour la poubelle ") },
-            text = {
-                Column {
-                    TextButton(onClick = { showDialog = false }) {
-                        Text("Afficher le contenue de la poubelle")
-                    }
-                    TextButton(onClick = { showDialog = false }) {
-                        Text("Option 2")
-                    }
-                    TextButton(onClick = { showDialog = false }) {
-                        Text("Option 3")
-                    }
-                }
-            },
-            confirmButton = {
-                Button(onClick = { showDialog = false }) {
-                    Text("Fermer")
-                }
-            }
+    Box(modifier = Modifier.fillMaxSize().padding(5.dp))
+    {
+        Text(
+            "Poubelle",
+            modifier = Modifier.align(Alignment.TopCenter),
+            color = Color.Black,
+            fontSize = 20.sp
         )
+    }
+
+    Box(
+        modifier = Modifier.fillMaxSize()
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(300.dp)
+                .align(Alignment.BottomCenter)
+                .padding(20.dp),
+            horizontalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+            (1..3).forEach { index ->
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight()
+                        .border(
+                            3.dp,
+                            if (index == 1) Color.Red else if (index == 2) Color.Green else Color.Blue
+                        )
+                        .clickable {
+                            selectedBox = index
+                            showDialog = true
+                        }
+                )
+            }
+        }
+        if (showDialog) {
+            AlertDialog(
+                onDismissRequest = { showDialog = false },
+                title = { Text("Options pour la poubelle $selectedBox") },
+                text = {
+                    Column {
+                        TextButton(onClick = { showDialog = false }) {
+                            Text("Afficher le contenue de la poubelle")
+                        }
+                        TextButton(onClick = { showDialog = false }) {
+                            Text("Option 2")
+                        }
+                        TextButton(onClick = { showDialog = false }) {
+                            Text("Option 3")
+                        }
+                    }
+                },
+                confirmButton = {
+                    Button(onClick = { showDialog = false }) {
+                        Text("Fermer")
+                    }
+                }
+            )
+        }
     }
 }

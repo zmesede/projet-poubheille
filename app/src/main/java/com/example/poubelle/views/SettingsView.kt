@@ -50,7 +50,7 @@ fun SettingsView(
         )
         {
             Text(
-                text = "Afficher la liste des appareils enregistrés",
+                text = "Gérer la liste des appareils enregistrés",
                 modifier = Modifier.weight(1f),
                 color = textColor)
         }

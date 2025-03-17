@@ -82,10 +82,10 @@ fun Navigation(
             modifier = Modifier.padding(paddingValues)
         ) {
             composable("HomePage") {
-                HomeView(navController = navController)
+                HomeView(navController = navController, isDarkTheme = isDarkTheme)
             }
             composable("FavouritePage") {
-                FavouriteView(navController = navController)
+                FavouriteView(navController = navController, isDarkTheme = isDarkTheme)
             }
             composable("SettingsPage") {
                 SettingsView(isDarkTheme = isDarkTheme, onThemeUpdated = onThemeUpdated)
