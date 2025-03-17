@@ -22,7 +22,7 @@ data class ProductDetails(
 )
 
 interface OpenFoodFactsApi {
-    @GET("api/v2/product/{barcode}")
+    @GET("api/products/{barcode}")
     suspend fun getProduct(@Path("barcode") barcode: String): ProductResponse
 }
 
@@ -37,7 +37,7 @@ object RetrofitInstance {
         .build()
 
     val retrofit = Retrofit.Builder()
-        .baseUrl("http:/10.222.11.138:8080/")
+        .baseUrl("http://10.0.2.2:8080/")
         .client(client)
         .addConverterFactory(GsonConverterFactory.create())
         .build()
