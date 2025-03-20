@@ -27,17 +27,20 @@ import androidx.navigation.compose.composable
 import com.example.projet_poubheille.View.CameraView
 //import com.example.projet_poubheille.View.FavouriteView
 import com.example.projet_poubheille.View.HomeView
+import com.example.projet_poubheille.View.SettingsView
+
 //import com.example.projet_poubheille.View.SettingsView
 
 @Composable
 fun Navigation(
     isDarkTheme: Boolean,
-    onThemeUpdated: (Boolean) -> Unit
+    onThemeUpdated: (Boolean) -> Unit,
+    onScanClick: () -> Unit
 ) {
     val navController = rememberNavController()
 
     Scaffold(
-        bottomBar = {
+        /*bottomBar = {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -74,7 +77,7 @@ fun Navigation(
                     )
                 }
             }
-        }
+        }*/
     ) { paddingValues ->
         NavHost(
             navController = navController,
@@ -82,17 +85,17 @@ fun Navigation(
             modifier = Modifier.padding(paddingValues)
         ) {
             composable("HomePage") {
-                HomeView(navController = navController, isDarkTheme = isDarkTheme, onScanClick = )
+                HomeView(navController = navController, isDarkTheme = isDarkTheme, onScanClick = onScanClick)
             }
-            composable("FavouritePage") {
+            /*composable("FavouritePage") {
                 FavouriteView(navController = navController, isDarkTheme = isDarkTheme)
-            }
+            }*/
             composable("SettingsPage") {
-                SettingsView(isDarkTheme = isDarkTheme, onThemeUpdated = onThemeUpdated)
+                SettingsView( navController = navController ,isDarkTheme = isDarkTheme, onThemeUpdated = onThemeUpdated)
             }
-            composable("NewPage") {
+            /*composable("NewPage") {
                 CameraView()
-            }
+            }*/
         }
     }
 }
