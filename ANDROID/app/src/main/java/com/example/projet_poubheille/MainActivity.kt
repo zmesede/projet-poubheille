@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.ArrowBack
@@ -40,9 +41,14 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import coil.compose.AsyncImage
+import coil.compose.SubcomposeAsyncImage
 import coil.compose.rememberAsyncImagePainter
+import com.example.projet_poubheille.api.LocalProductResponse
 import com.example.projet_poubheille.api.ProductResponse
 import com.example.projet_poubheille.api.RetrofitInstance
 import com.journeyapps.barcodescanner.ScanContract
@@ -93,33 +99,41 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+@Composable
+fun ProductImage(imageUrl: String) {
+    AsyncImage(
+        model = imageUrl,
+        contentDescription = "Image du produit",
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(200.dp)
+            .clip(RoundedCornerShape(8.dp)),
+        contentScale = ContentScale.Crop
+    )
+}
+
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ProductScreen(barcode: String, onBackClick: () -> Unit) {
     val coroutineScope = rememberCoroutineScope()
-    var productData by remember { mutableStateOf<ProductResponse?>(null) }
+    var localProductData by remember { mutableStateOf<LocalProductResponse?>(null) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
     var isLoading by remember { mutableStateOf(true) }
 
     LaunchedEffect(barcode) {
         coroutineScope.launch {
             try {
-                Log.d("OpenFoodFacts", "Envoi de la requête vers l'API avec le barcode: $barcode")
+                Log.d("API", "Envoi de la requête vers l'API locale avec le barcode: $barcode")
                 isLoading = true
-                val response = RetrofitInstance.api.getProduct(barcode)
+                val response = RetrofitInstance.api.getLocalProduct(barcode)
+                localProductData = response
                 isLoading = false
-
-                Log.d("OpenFoodFacts", "Code de réponse : ${response.status}")
-
-                if (response.status == 1) {
-                    productData = response
-                } else {
-                    errorMessage = "Produit non trouvé (code: ${response.status})"
-                }
+                Log.d("API", "Réponse reçue: ${response.name}, imageUrl: ${response.imageUrl}")
             } catch (e: Exception) {
                 isLoading = false
                 errorMessage = "Erreur lors de la récupération des données: ${e.message}"
-                Log.e("OpenFoodFacts", "Erreur : ", e)
+                Log.e("API", "Erreur : ", e)
             }
         }
     }
@@ -151,21 +165,27 @@ fun ProductScreen(barcode: String, onBackClick: () -> Unit) {
                 ) {
                     Text(text = errorMessage!!, style = MaterialTheme.typography.bodyLarge)
                     Spacer(modifier = Modifier.height(16.dp))
-                    Text(text = "Code-barres: $barcode", style = MaterialTheme.typography.bodyMedium)
+                    Text(
+                        text = "Code-barres: $barcode",
+                        style = MaterialTheme.typography.bodyMedium
+                    )
                     Spacer(modifier = Modifier.height(16.dp))
                     Button(onClick = onBackClick) {
                         Text("Retour")
                     }
                 }
-            } else if (productData != null) {
+            } else if (localProductData != null) {
+                // Ajout de logs pour debug
+                Log.d("ProductScreen", "Affichage du produit: ${localProductData!!.name}")
+                Log.d("ProductScreen", "URL de l'image: ${localProductData!!.imageUrl}")
+
                 LazyColumn(modifier = Modifier.padding(16.dp)) {
                     item {
                         // Affichage du nom du produit
                         Text(
-                            text = productData!!.product.product_name ?: "Nom du produit inconnu",
+                            text = localProductData!!.name,
                             style = MaterialTheme.typography.titleLarge
                         )
-
                         Spacer(modifier = Modifier.height(8.dp))
 
                         // Affichage du code-barres
@@ -176,50 +196,39 @@ fun ProductScreen(barcode: String, onBackClick: () -> Unit) {
 
                         Spacer(modifier = Modifier.height(16.dp))
 
-                        // Affichage du packaging
-                        Text(
-                            text = "Packaging: ${productData!!.product.packaging ?: "Non spécifié"}",
-                            style = MaterialTheme.typography.bodyMedium
-                        )
+                        val imageUrl = localProductData?.imageUrl
 
-                        Spacer(modifier = Modifier.height(16.dp))
+                        if (!imageUrl.isNullOrEmpty()) {
+                            Log.d("ProductScreen", "Chargement de l'image depuis: $imageUrl")
+                            Log.d("ProductScreen", "URL Image finale: ${localProductData?.imageUrl}")
 
-                        // Affichage des ingrédients en français
-                        Text(
-                            text = "Ingrédients (en français): ${productData!!.product.ingredients_text_fr ?: "Non disponibles"}",
-                            style = MaterialTheme.typography.bodyMedium
-                        )
-
-                        Spacer(modifier = Modifier.height(16.dp))
-
-                        // Affichage de l'image du produit
-                        val imageUrl = productData!!.product.image_url
-                        if (imageUrl != null) {
-                            val painter = rememberAsyncImagePainter(imageUrl)
-                            Image(
-                                painter = painter,
+                            AsyncImage(
+                                model = imageUrl,
                                 contentDescription = "Image du produit",
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .height(200.dp)
+                                    .clip(RoundedCornerShape(8.dp)),
+                                contentScale = ContentScale.Crop
                             )
+
+                            Spacer(modifier = Modifier.height(16.dp))
                         }
 
-                        Spacer(modifier = Modifier.height(16.dp))
-
-                        // Bouton de retour
                         Button(
                             onClick = onBackClick,
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Text("Scanner un autre produit")
                         }
+
                     }
                 }
             }
         }
     }
 }
+
 
 @Composable
 fun ScanBarcodeScreen(onScanClick: () -> Unit) {
@@ -257,3 +266,4 @@ fun ScanBarcodeScreen(onScanClick: () -> Unit) {
         }
     }
 }
+

@@ -10,20 +10,25 @@ import retrofit2.http.Path
 
 
 data class ProductResponse(
-    val status: Int,
-    val product: ProductDetails
+    val status: Int = 0,
+    val product: Product = Product()
 )
 
-data class ProductDetails(
+data class Product(
     val product_name: String? = null,
     val packaging: String? = null,
     val ingredients_text_fr: String? = null,
     val image_url: String? = null
 )
 
+data class LocalProductResponse(
+    val name: String,
+    val imageUrl: String
+)
+
 interface OpenFoodFactsApi {
     @GET("api/products/{barcode}")
-    suspend fun getProduct(@Path("barcode") barcode: String): ProductResponse
+    suspend fun getLocalProduct(@Path("barcode") barcode: String): LocalProductResponse
 }
 
 object RetrofitInstance {
