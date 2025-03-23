@@ -74,8 +74,3 @@ class MainActivity : ComponentActivity() {
         return prefs.getBoolean("darkmode", false)
     }
 }
-
-
-
-
-
