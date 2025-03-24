@@ -42,7 +42,7 @@ object RetrofitInstance {
         .build()
 
     val retrofit = Retrofit.Builder()
-        .baseUrl("http://10.0.2.2:8080/")
+        .baseUrl("https://3d8d-2a02-8440-911b-146c-cde5-8008-7577-403e.ngrok-free.app")
         .client(client)
         .addConverterFactory(GsonConverterFactory.create())
         .build()
