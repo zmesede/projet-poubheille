@@ -29,4 +29,13 @@ public class ProductController {
                     .doOnNext(dto -> openFoodFactsService.saveProduct(dto, barcode));
         }
     }
+    @RestController
+    @RequestMapping("")
+    public class BaseController {
+        @GetMapping(value = "")
+        @ResponseBody
+        public String ping() {
+            return "pong";
+        }
+    }
 }
