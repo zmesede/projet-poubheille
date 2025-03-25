@@ -168,7 +168,7 @@ fun HomeView(
                                     .clickable {
                                         selectedBox = index + 1
                                         showDialogInfoPoubelle = true
-                                    }
+                                    }.align(alignment = Alignment.Bottom)
                             )
                         }
                     }
