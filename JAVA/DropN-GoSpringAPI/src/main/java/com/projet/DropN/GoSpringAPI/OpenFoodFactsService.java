@@ -55,5 +55,6 @@ public class OpenFoodFactsService {
         product.setIngredients(dto.getIngredients());
         product.setPackaging(dto.getPackaging());
         productRepository.save(product);
+
     }
 }

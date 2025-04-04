@@ -11,10 +11,12 @@ public class ProductController {
 
     private final ProductRepository productRepository;
     private final OpenFoodFactsService openFoodFactsService;
+    private final MQTTService mqttService;
 
-    public ProductController(ProductRepository productRepository, OpenFoodFactsService openFoodFactsService) {
+    public ProductController(ProductRepository productRepository, OpenFoodFactsService openFoodFactsService, MQTTService mqttService) {
         this.productRepository = productRepository;
         this.openFoodFactsService = openFoodFactsService;
+        this.mqttService= mqttService;
     }
 
     // Récupérer un produit par code-barres depuis la base ou Open Food Facts
@@ -23,6 +25,7 @@ public class ProductController {
         Optional<Product> product = productRepository.findById(barcode);
         if (product.isPresent()) {
             Product p = product.get();
+            mqttService.publish(barcode, new ProductDTO(p.getName(), p.getImageUrl(), p.getIngredients(), p.getPackaging()));
             return Mono.just(new ProductDTO(p.getName(), p.getImageUrl(), p.getIngredients(), p.getPackaging()));
         } else {
             return openFoodFactsService.getProductByBarcode(barcode)
