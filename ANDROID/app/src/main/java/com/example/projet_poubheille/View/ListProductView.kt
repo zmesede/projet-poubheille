@@ -22,21 +22,21 @@ import androidx.navigation.NavController
 @Composable
 fun ListProductView(navController: NavController) {
     val products = listOf(
-        Product("Produit 1", "Description du produit 1", "10.99€"),
-        Product("Produit 2", "Description du produit 2", "15.49€"),
-        Product("Produit 3", "Description du produit 3", "8.99€"),
-        Product("Produit 4", "Description du produit 4", "12.79€"),
-        Product("Produit 5", "Description du produit 5", "19.99€"),
-        Product("Produit 6", "Description du produit 6", "5.99€"),
-        Product("Produit 7", "Description du produit 7", "14.99€"),
-        Product("Produit 8", "Description du produit 8", "9.99€"),
-        Product("Produit 9", "Description du produit 9", "17.49€"),
-        Product("Produit 10", "Description du produit 10", "6.99€"),
-        Product("Produit 11", "Description du produit 11", "11.49€"),
-        Product("Produit 12", "Description du produit 12", "13.99€"),
-        Product("Produit 13", "Description du produit 13", "16.79€"),
-        Product("Produit 14", "Description du produit 14", "7.49€"),
-        Product("Produit 15", "Description du produit 15", "18.99€")
+        Product("Produit 1", "Description du produit 1", "Carton"),
+        Product("Produit 2", "Description du produit 2", "Papier"),
+        Product("Produit 3", "Description du produit 3", "Carton"),
+        Product("Produit 4", "Description du produit 4", "Papier"),
+        Product("Produit 5", "Description du produit 5", "Carton"),
+        Product("Produit 6", "Description du produit 6", "Papier"),
+        Product("Produit 7", "Description du produit 7", "Carton"),
+        Product("Produit 8", "Description du produit 8", "Papier"),
+        Product("Produit 9", "Description du produit 9", "Carton"),
+        Product("Produit 10", "Description du produit 10", "Papier"),
+        Product("Produit 11", "Description du produit 11", "Carton"),
+        Product("Produit 12", "Description du produit 12", "Papier"),
+        Product("Produit 13", "Description du produit 13", "Carton"),
+        Product("Produit 14", "Description du produit 14", "Papier"),
+        Product("Produit 15", "Description du produit 15", "Carton")
     )
 
     LazyColumn {
@@ -61,12 +61,12 @@ fun ProductCard(product: Product, onClick:()-> Unit) {
             Text(text = product.description, style = MaterialTheme.typography.bodyMedium)
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = product.price,
+                text = product.type,
                 style = MaterialTheme.typography.bodyLarge,
-                color = Color.Green
+                color = Color.Blue
             )
         }
     }
 }
 
-data class Product(val name: String, val description: String, val price: String)
+data class Product(val name: String, val description: String, val type: String)
