@@ -22,7 +22,6 @@ import androidx.navigation.NavController
 
 @Composable
 fun SettingsView(
-    navController: NavController,
     isDarkTheme: Boolean,
     onThemeUpdated: (Boolean) -> Unit,
 ) {

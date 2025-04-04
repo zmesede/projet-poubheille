@@ -16,6 +16,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.compose.NavHost
@@ -41,7 +42,7 @@ fun Navigation(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(text = getPageTitle(currentRoute)) },
+                title = { Text(text = getPageTitle(currentRoute),color = Color.Black) },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.secondary)
             )
         },
@@ -56,7 +57,7 @@ fun Navigation(
                 HomeView(navController, isDarkTheme, onScanClick)
             }
             composable("SettingsPage") {
-                SettingsView(navController, isDarkTheme, onThemeUpdated)
+                SettingsView(isDarkTheme, onThemeUpdated)
             }
             composable("StatisticsPage") {
                 StatisticView(navController)
