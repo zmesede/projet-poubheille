@@ -16,8 +16,11 @@ import com.example.projet_poubheille.View.ProductView
 import com.example.projet_poubheille.ui.theme.ProjetpoubheilleTheme
 import com.journeyapps.barcodescanner.ScanContract
 import com.journeyapps.barcodescanner.ScanOptions
+import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
+    // Use private property to track barcode state
+    private var scannedBarcode by mutableStateOf<String?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
