@@ -1,6 +1,7 @@
 package com.projet.DropN.GoSpringAPI;
 
 import org.eclipse.paho.client.mqttv3.*;
+import org.eclipse.paho.client.mqttv3.persist.MemoryPersistence;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
@@ -15,11 +16,17 @@ public class MQTTService {
 
     public MQTTService() {
         try {
-            client = new MqttClient(BROKER_URL, CLIENT_ID);
+            // Utiliser la persistance en mémoire au lieu de celle par défaut (fichiers)
+            MqttClientPersistence persistence = new MemoryPersistence();
+            client = new MqttClient(BROKER_URL, CLIENT_ID, persistence);
+
             MqttConnectOptions options = new MqttConnectOptions();
             options.setCleanSession(true);
+
             client.connect(options);
+            System.out.println("Connecté au broker MQTT: " + BROKER_URL);
         } catch (MqttException e) {
+            System.err.println("Erreur de connexion au broker MQTT: " + e.getMessage());
             e.printStackTrace();
         }
     }
