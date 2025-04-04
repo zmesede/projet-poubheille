@@ -101,6 +101,7 @@ fun getPageTitle(route: String): String {
         "HomePage" -> "Accueil"
         "StatisticsPage" -> "Statistiques"
         "SettingsPage" -> "Paramètres"
+        "ListProductView" -> "Liste des produits"
         else -> "Application"
     }
 }
