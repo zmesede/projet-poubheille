@@ -1,15 +1,34 @@
 package com.example.projet_poubheille
 
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.BarChart
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
 import com.example.projet_poubheille.View.HomeView
+import com.example.projet_poubheille.View.ListProductView
+import com.example.projet_poubheille.View.Product
+import com.example.projet_poubheille.View.ProductViewMock
 import com.example.projet_poubheille.View.SettingsView
+import com.example.projet_poubheille.View.StatisticView
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun Navigation(
     isDarkTheme: Boolean,
@@ -17,19 +36,71 @@ fun Navigation(
     onScanClick: () -> Unit
 ) {
     val navController = rememberNavController()
+    val currentRoute = navController.currentBackStackEntryAsState().value?.destination?.route ?: "Accueil"
 
-    Scaffold() { paddingValues ->
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text(text = getPageTitle(currentRoute)) },
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.secondary)
+            )
+        },
+        bottomBar = { BottomNavigationBar(navController) }
+    ) { paddingValues ->
         NavHost(
             navController = navController,
             startDestination = "HomePage",
             modifier = Modifier.padding(paddingValues)
         ) {
             composable("HomePage") {
-                HomeView(navController = navController, isDarkTheme = isDarkTheme, onScanClick = onScanClick)
+                HomeView(navController, isDarkTheme, onScanClick)
             }
             composable("SettingsPage") {
-                SettingsView( navController = navController ,isDarkTheme = isDarkTheme, onThemeUpdated = onThemeUpdated)
+                SettingsView(navController, isDarkTheme, onThemeUpdated)
             }
-        }
+            composable("StatisticsPage") {
+                StatisticView(navController)
+            }
+            composable("ListProductView"){ ListProductView(navController)
+            }
+            composable("ProductViewMock/{productName}") { backStackEntry ->
+                val productName = backStackEntry.arguments?.getString("productName") ?: "Produit inconnu"
+                ProductViewMock(productName, navController)
+            }}
     }
 }
+
+@Composable
+fun BottomNavigationBar(navController: NavController) {
+    val currentDestination = navController.currentBackStackEntryAsState().value?.destination?.route
+
+    NavigationBar {
+        NavigationBarItem(
+            icon = { Icon(Icons.Default.Home, contentDescription = "Accueil") },
+            label = { Text("Accueil") },
+            selected = currentDestination == "HomePage",
+            onClick = { navController.navigate("HomePage") }
+        )
+        NavigationBarItem(
+            icon = { Icon(Icons.Default.BarChart, contentDescription = "Statistiques") },
+            label = { Text("Statistiques") },
+            selected = currentDestination == "StatisticsPage",
+            onClick = { navController.navigate("StatisticsPage") }
+        )
+        NavigationBarItem(
+            icon = { Icon(Icons.Default.Settings, contentDescription = "Paramètres") },
+            label = { Text("Paramètres") },
+            selected = currentDestination == "SettingsPage",
+            onClick = { navController.navigate("SettingsPage") }
+        )
+    }
+}
+fun getPageTitle(route: String): String {
+    return when (route) {
+        "HomePage" -> "Accueil"
+        "StatisticsPage" -> "Statistiques"
+        "SettingsPage" -> "Paramètres"
+        else -> "Application"
+    }
+}
+
