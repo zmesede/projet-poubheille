@@ -33,6 +33,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavController
 import coil.compose.AsyncImage
 import com.example.projet_poubheille.api.LocalProductResponse
 import com.example.projet_poubheille.api.RetrofitInstance
@@ -40,7 +41,7 @@ import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ProductView(barcode: String, onBackClick: () -> Unit) {
+fun ProductView(barcode: String, navController: NavController,onBarcodeReset: () -> Unit) {
     val coroutineScope = rememberCoroutineScope()
     var localProductData by remember { mutableStateOf<LocalProductResponse?>(null) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
@@ -70,7 +71,8 @@ fun ProductView(barcode: String, onBackClick: () -> Unit) {
             TopAppBar(
                 title = { Text("Détails du produit") },
                 navigationIcon = {
-                    IconButton(onClick = onBackClick) {
+                    IconButton(onClick = { navController.navigate("HomePage")
+                        onBarcodeReset()}) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Retour")
                     }
                 }
@@ -90,7 +92,8 @@ fun ProductView(barcode: String, onBackClick: () -> Unit) {
                 ) {
                     Text(text = errorMessage!!, style = MaterialTheme.typography.bodyLarge)
                     Spacer(modifier = Modifier.height(16.dp))
-                    Button(onClick = onBackClick) {
+                    Button(onClick = {navController.navigate("HomePage")
+                        onBarcodeReset()}) {
                         Text("Retour")
                     }
                 }
@@ -126,7 +129,8 @@ fun ProductView(barcode: String, onBackClick: () -> Unit) {
                                 Spacer(modifier = Modifier.height(16.dp))
 
                                 Button(
-                                    onClick = onBackClick,
+                                    onClick = {navController.navigate("HomePage")
+                                        onBarcodeReset()},
                                     modifier = Modifier.fillMaxWidth()
                                 ) {
                                     Text("Scanner un autre produit")
