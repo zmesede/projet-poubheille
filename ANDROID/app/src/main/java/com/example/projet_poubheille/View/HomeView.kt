@@ -18,6 +18,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import com.example.projet_poubheille.Navigation
 import kotlinx.coroutines.delay
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -51,29 +52,7 @@ fun HomeView(
 
         animation.value
     }
-
     Column(modifier = Modifier.fillMaxSize()) {
-        // TopAppBar
-        TopAppBar(
-            colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.secondary),
-            title = {
-                Box(
-                    modifier = Modifier.fillMaxWidth(),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(text = "Accueil", color = Color.Black)
-                }
-            },
-            actions = {
-                IconButton(onClick = { navController.navigate("SettingsPage") }) {
-                    Icon(
-                        Icons.Default.Settings,
-                        contentDescription = "Paramètres",
-                        tint = Color.Black
-                    )
-                }
-            }
-        )
 
         Spacer(modifier = Modifier.height(16.dp))
 
@@ -133,7 +112,7 @@ fun HomeView(
             title = { Text("Options pour ${trashNames[selectedBox]}") },
             text = {
                 Column {
-                    TextButton(onClick = { showDialogInfoPoubelle = false }) {
+                    TextButton(onClick = { navController.navigate("ListProductView") }) {
                         Text("Afficher le contenu de la poubelle")
                     }
 
@@ -169,6 +148,8 @@ fun HomeView(
         )
     }
 }
+
+
 
 
 

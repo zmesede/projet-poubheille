@@ -9,12 +9,14 @@
     <option name="autoReloadType" value="NONE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="cee22fd9-e982-4532-aafe-84eed435f479" name="Changes" comment="design des poubelles et niveau automatique">
-      <change beforePath="$PROJECT_DIR$/.idea/deploymentTargetSelector.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/deploymentTargetSelector.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Changes.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Changes/shelved.patch" beforeDir="false" />
+    <list default="true" id="cee22fd9-e982-4532-aafe-84eed435f479" name="Changes" comment="commit modification design non def">
+      <change afterPath="$PROJECT_DIR$/ANDROID/app/src/main/java/com/example/projet_poubheille/View/ListProductView.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ANDROID/app/src/main/java/com/example/projet_poubheille/View/ProductViewMock.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/ANDROID/app/src/main/java/com/example/projet_poubheille/View/StatisticView.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ANDROID/app/src/main/java/com/example/projet_poubheille/Navigation.kt" beforeDir="false" afterPath="$PROJECT_DIR$/ANDROID/app/src/main/java/com/example/projet_poubheille/Navigation.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ANDROID/app/src/main/java/com/example/projet_poubheille/View/HomeView.kt" beforeDir="false" afterPath="$PROJECT_DIR$/ANDROID/app/src/main/java/com/example/projet_poubheille/View/HomeView.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ANDROID/app/src/main/java/com/example/projet_poubheille/View/SettingsView.kt" beforeDir="false" afterPath="$PROJECT_DIR$/ANDROID/app/src/main/java/com/example/projet_poubheille/View/SettingsView.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -24,7 +26,7 @@
   <component name="ClangdSettings">
     <option name="formatViaClangd" value="false" />
   </component>
-  <component name="ExecutionTargetManager" SELECTED_TARGET="device_and_snapshot_combo_box_target[DeviceId(pluginId=LocalEmulator, isTemplate=false, identifier=path=C:\Users\daicr\.android\avd\Medium_Phone.avd)]" />
+  <component name="ExecutionTargetManager" SELECTED_TARGET="device_and_snapshot_combo_box_target[DeviceId(pluginId=LocalEmulator, isTemplate=false, identifier=path=C:\Users\Daicr\.android\avd\Medium_Phone.avd)]" />
   <component name="ExternalProjectsData">
     <projectState path="$PROJECT_DIR$/ANDROID">
       <ProjectState />
@@ -258,20 +260,19 @@
     <MESSAGE value="design application" />
     <MESSAGE value="commit pour rebase" />
     <MESSAGE value="commit before pull" />
-    <MESSAGE value="design des poubelles et niveau automatique" />
-    <option name="LAST_COMMIT_MESSAGE" value="design des poubelles et niveau automatique" />
+    <option name="LAST_COMMIT_MESSAGE" value="commit before pull" />
   </component>
   <component name="play_dynamic_filters_status">
     <option name="appIdToCheckInfo">
       <map>
         <entry key="com.example.projet_poubheille">
           <value>
-            <CheckInfo lastCheckTimestamp="1743211978761" />
+            <CheckInfo lastCheckTimestamp="1742549265340" />
           </value>
         </entry>
         <entry key="com.example.projet_poubheille.test">
           <value>
-            <CheckInfo lastCheckTimestamp="1743211978760" />
+            <CheckInfo lastCheckTimestamp="1742549265338" />
           </value>
         </entry>
       </map>
