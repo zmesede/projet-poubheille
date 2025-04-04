@@ -11,6 +11,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.navigation.compose.rememberNavController
 import com.example.projet_poubheille.View.ProductView
 import com.example.projet_poubheille.ui.theme.ProjetpoubheilleTheme
 import com.journeyapps.barcodescanner.ScanContract
@@ -24,6 +25,7 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             val isDarkTheme = rememberSaveable { mutableStateOf(loadThemePreference()) }
+            val navController = rememberNavController()
             val scannedBarcode= rememberSaveable() { mutableStateOf<String?>(null)}
             val barcodeLauncher = rememberLauncherForActivityResult(ScanContract()) { result ->
                 if (result.contents != null) {
@@ -38,9 +40,7 @@ class MainActivity : ComponentActivity() {
             }
             ProjetpoubheilleTheme(darkTheme = isDarkTheme.value) {
                 if (scannedBarcode.value != null) {
-                    ProductView(barcode = scannedBarcode.value!!) {
-                        scannedBarcode.value = null
-                    }
+                    ProductView(barcode = scannedBarcode.value!!, navController = navController, onBarcodeReset = { scannedBarcode.value = null })
                 } else {
                     Navigation(
                         isDarkTheme = isDarkTheme.value,

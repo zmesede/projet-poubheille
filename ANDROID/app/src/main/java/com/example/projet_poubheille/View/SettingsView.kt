@@ -24,8 +24,6 @@ import androidx.navigation.NavController
 fun SettingsView(
     isDarkTheme: Boolean,
     onThemeUpdated: (Boolean) -> Unit,
-    navController: NavController
-
 ) {
     val textColor = if (isDarkTheme) Color.White else Color.Black
     Column(
@@ -33,10 +31,6 @@ fun SettingsView(
             .padding(vertical = 8.dp)
 
     ) {
-        Row (verticalAlignment = Alignment.CenterVertically){
-              Box(modifier = Modifier.padding(8.dp).clickable { navController.navigate("HomePage") })
-            Icon(Icons.Default.ArrowBack, "Retour", tint = textColor)
-        }
         Row(
             modifier = Modifier
                 .fillMaxWidth()
