@@ -9,13 +9,10 @@
     <option name="autoReloadType" value="NONE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="cee22fd9-e982-4532-aafe-84eed435f479" name="Changes" comment="commit modification design non def">
-      <change afterPath="$PROJECT_DIR$/ANDROID/app/src/main/java/com/example/projet_poubheille/View/ListProductView.kt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ANDROID/app/src/main/java/com/example/projet_poubheille/View/ProductViewMock.kt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ANDROID/app/src/main/java/com/example/projet_poubheille/View/StatisticView.kt" afterDir="false" />
+    <list default="true" id="cee22fd9-e982-4532-aafe-84eed435f479" name="Changes" comment="ajout type de produit et changement de couleur">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ANDROID/app/src/main/java/com/example/projet_poubheille/Navigation.kt" beforeDir="false" afterPath="$PROJECT_DIR$/ANDROID/app/src/main/java/com/example/projet_poubheille/Navigation.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ANDROID/app/src/main/java/com/example/projet_poubheille/View/HomeView.kt" beforeDir="false" afterPath="$PROJECT_DIR$/ANDROID/app/src/main/java/com/example/projet_poubheille/View/HomeView.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ANDROID/app/src/main/java/com/example/projet_poubheille/View/ProductViewMock.kt" beforeDir="false" afterPath="$PROJECT_DIR$/ANDROID/app/src/main/java/com/example/projet_poubheille/View/ProductViewMock.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ANDROID/app/src/main/java/com/example/projet_poubheille/View/SettingsView.kt" beforeDir="false" afterPath="$PROJECT_DIR$/ANDROID/app/src/main/java/com/example/projet_poubheille/View/SettingsView.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -252,7 +249,23 @@
       <option name="project" value="LOCAL" />
       <updated>1742820229659</updated>
     </task>
-    <option name="localTasksCounter" value="6" />
+    <task id="LOCAL-00006" summary="ajout affichage liste produit mock + détail produit mock + bottom bar + titre des page sur la top bar">
+      <option name="closed" value="true" />
+      <created>1743762900602</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1743762900602</updated>
+    </task>
+    <task id="LOCAL-00007" summary="ajout type de produit et changement de couleur">
+      <option name="closed" value="true" />
+      <created>1743766655363</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1743766655363</updated>
+    </task>
+    <option name="localTasksCounter" value="8" />
     <servers />
   </component>
   <component name="VcsManagerConfiguration">
@@ -260,7 +273,9 @@
     <MESSAGE value="design application" />
     <MESSAGE value="commit pour rebase" />
     <MESSAGE value="commit before pull" />
-    <option name="LAST_COMMIT_MESSAGE" value="commit before pull" />
+    <MESSAGE value="ajout affichage liste produit mock + détail produit mock + bottom bar + titre des page sur la top bar" />
+    <MESSAGE value="ajout type de produit et changement de couleur" />
+    <option name="LAST_COMMIT_MESSAGE" value="ajout type de produit et changement de couleur" />
   </component>
   <component name="play_dynamic_filters_status">
     <option name="appIdToCheckInfo">
