@@ -9,11 +9,9 @@
     <option name="autoReloadType" value="NONE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="cee22fd9-e982-4532-aafe-84eed435f479" name="Changes" comment="ajout type de produit et changement de couleur">
+    <list default="true" id="cee22fd9-e982-4532-aafe-84eed435f479" name="Changes" comment="changement mineurs">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ANDROID/app/src/main/java/com/example/projet_poubheille/Navigation.kt" beforeDir="false" afterPath="$PROJECT_DIR$/ANDROID/app/src/main/java/com/example/projet_poubheille/Navigation.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ANDROID/app/src/main/java/com/example/projet_poubheille/View/ProductViewMock.kt" beforeDir="false" afterPath="$PROJECT_DIR$/ANDROID/app/src/main/java/com/example/projet_poubheille/View/ProductViewMock.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ANDROID/app/src/main/java/com/example/projet_poubheille/View/SettingsView.kt" beforeDir="false" afterPath="$PROJECT_DIR$/ANDROID/app/src/main/java/com/example/projet_poubheille/View/SettingsView.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -265,8 +263,27 @@
       <option name="project" value="LOCAL" />
       <updated>1743766655363</updated>
     </task>
-    <option name="localTasksCounter" value="8" />
+    <task id="LOCAL-00008" summary="changement mineurs">
+      <option name="closed" value="true" />
+      <created>1743774822702</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1743774822702</updated>
+    </task>
+    <option name="localTasksCounter" value="9" />
     <servers />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="init" />
@@ -275,7 +292,8 @@
     <MESSAGE value="commit before pull" />
     <MESSAGE value="ajout affichage liste produit mock + détail produit mock + bottom bar + titre des page sur la top bar" />
     <MESSAGE value="ajout type de produit et changement de couleur" />
-    <option name="LAST_COMMIT_MESSAGE" value="ajout type de produit et changement de couleur" />
+    <MESSAGE value="changement mineurs" />
+    <option name="LAST_COMMIT_MESSAGE" value="changement mineurs" />
   </component>
   <component name="play_dynamic_filters_status">
     <option name="appIdToCheckInfo">
