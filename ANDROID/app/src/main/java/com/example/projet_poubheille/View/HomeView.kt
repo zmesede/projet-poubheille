@@ -84,12 +84,13 @@ fun HomeView(
                         },
                         icon = {
                             Icon(
-                                imageVector = Icons.Default.Delete,  // Utilisation d'une icône par défaut, tu peux choisir une autre
+                                imageVector = Icons.Default.Delete,
                                 contentDescription = "Poubelle",
                                 modifier = Modifier.size(24.dp),
-                                tint = Color.DarkGray // Couleur de l'icône
+                                tint = textColor
                             )
-                        }
+                        },
+                        textColor = textColor
                     )
                 }
             }
@@ -115,7 +116,9 @@ fun HomeView(
             title = { Text("Options pour ${trashNames[selectedBox]}") },
             text = {
                 Column {
-                    TextButton(onClick = { navController.navigate("ListProductView/$selectedBox") }) {
+                    TextButton(onClick = {
+                        navController.navigate("ListProductView/$selectedBox")
+                        showDialogInfoPoubelle = false}) {
                         Text("Afficher le contenu de la poubelle")
                     }
 
@@ -162,9 +165,10 @@ fun TrashCan(
     color: Color,
     name: String,
     onClick: () -> Unit,
-    icon: @Composable (() -> Unit)? = null
+    icon: @Composable (() -> Unit)? = null,
+    textColor: Color
 ) {
-    // Utilisation d'une colonne pour placer la poubelle et le nom sous elle
+// Utilisation d'une colonne pour placer la poubelle et le nom sous elle
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier
@@ -175,8 +179,8 @@ fun TrashCan(
         Box(
             modifier = Modifier
                 .width(100.dp)
-                .height(250.dp)
-                .border(4.dp, Color.Black, RoundedCornerShape(8.dp))
+                .height(300.dp)
+                .border(4.dp, textColor, RoundedCornerShape(8.dp))
                 .clip(RoundedCornerShape(8.dp))
         ) {
             // Dessin de la poubelle avec un remplissage
@@ -200,10 +204,9 @@ fun TrashCan(
                 }
             }
         }
-
         Text(
             text = name,
-            color = Color.Black,
+            color = textColor,
             style = MaterialTheme.typography.bodyMedium
         )
     }
