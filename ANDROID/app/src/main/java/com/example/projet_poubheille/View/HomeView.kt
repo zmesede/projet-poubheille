@@ -31,7 +31,7 @@ fun HomeView(
     val textColor = if (isDarkTheme) Color.White else Color.Black
     var selectedBox by remember { mutableStateOf(0) }
     var showDialogInfoPoubelle by remember { mutableStateOf(false) }
-    val trashNames = remember { mutableStateListOf("Poubelle 1", "Poubelle 2", "Poubelle 3") }
+    val trashNames = remember { mutableStateListOf("Pou belle 1", "Poubelle 2", "Poubelle 3") }
     var editedName by remember { mutableStateOf("") }
 
     // Remplissage des poubelles (entre 0f et 1f)
@@ -81,12 +81,13 @@ fun HomeView(
                         },
                         icon = {
                             Icon(
-                                imageVector = Icons.Default.Delete,  // Utilisation d'une icône par défaut, tu peux choisir une autre
+                                imageVector = Icons.Default.Delete,
                                 contentDescription = "Poubelle",
                                 modifier = Modifier.size(24.dp),
-                                tint = Color.DarkGray // Couleur de l'icône
+                                tint = textColor
                             )
-                        }
+                        },
+                        textColor = textColor
                     )
                 }
             }
@@ -112,7 +113,9 @@ fun HomeView(
             title = { Text("Options pour ${trashNames[selectedBox]}") },
             text = {
                 Column {
-                    TextButton(onClick = { navController.navigate("ListProductView") }) {
+                    TextButton(onClick = {
+                        navController.navigate("ListProductView")
+                        showDialogInfoPoubelle = false}) {
                         Text("Afficher le contenu de la poubelle")
                     }
 
@@ -159,7 +162,8 @@ fun TrashCan(
     color: Color,
     name: String,
     onClick: () -> Unit,
-    icon: @Composable (() -> Unit)? = null
+    icon: @Composable (() -> Unit)? = null,
+    textColor: Color
 ) {
     // Utilisation d'une colonne pour placer la poubelle et le nom sous elle
     Column(
@@ -172,8 +176,8 @@ fun TrashCan(
         Box(
             modifier = Modifier
                 .width(100.dp)
-                .height(200.dp)
-                .border(4.dp, Color.Black, RoundedCornerShape(8.dp))
+                .height(300.dp)
+                .border(4.dp, textColor, RoundedCornerShape(8.dp))
                 .clip(RoundedCornerShape(8.dp))
         ) {
             // Dessin de la poubelle avec un remplissage
@@ -197,10 +201,9 @@ fun TrashCan(
                 }
             }
         }
-
         Text(
             text = name,
-            color = Color.Black,
+            color = textColor,
             style = MaterialTheme.typography.bodyMedium
         )
     }
