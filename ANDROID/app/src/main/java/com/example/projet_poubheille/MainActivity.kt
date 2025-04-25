@@ -57,7 +57,7 @@ class MainActivity : ComponentActivity() {
                                 .setCameraId(0)
                             barcodeLauncher.launch(options)
                         },
-                        index = 0
+                        index = 1
                     )
                 }
             }

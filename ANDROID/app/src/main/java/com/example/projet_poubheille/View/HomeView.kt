@@ -20,18 +20,20 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.example.projet_poubheille.Navigation
 import kotlinx.coroutines.delay
+import androidx.lifecycle.viewmodel.compose.viewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeView(
     navController: NavController,
     isDarkTheme: Boolean,
-    onScanClick: () -> Unit
+    onScanClick: () -> Unit,
+    viewModel: PoubelleViewModel = viewModel()
 ) {
     val textColor = if (isDarkTheme) Color.White else Color.Black
     var selectedBox by remember { mutableStateOf(0) }
     var showDialogInfoPoubelle by remember { mutableStateOf(false) }
-    val trashNames = remember { mutableStateListOf("Poubelle 1", "Poubelle 2", "Poubelle 3") }
+    val trashNames by viewModel.trashNames.collectAsState()
     var editedName by remember { mutableStateOf("") }
 
     // Remplissage des poubelles (entre 0f et 1f)
@@ -54,7 +56,7 @@ fun HomeView(
     }
     Column(modifier = Modifier.fillMaxSize()) {
         TextButton(onClick = {navController.navigate("HistoryView")}){
-            Text("Historique")
+            Text("Historique", modifier = Modifier.weight(1f).fillMaxWidth())
         }
 
         Spacer(modifier = Modifier.height(16.dp))
@@ -138,7 +140,7 @@ fun HomeView(
                         Spacer(modifier = Modifier.height(8.dp))
 
                         Button(onClick = {
-                            trashNames[selectedBox] = editedName
+                            viewModel.updateTrashName(selectedBox, editedName)
                             isEditing = false
                         }) {
                             Text("Sauvegarder")
