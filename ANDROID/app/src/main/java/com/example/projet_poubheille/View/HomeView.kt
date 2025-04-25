@@ -1,15 +1,14 @@
 package com.example.projet_poubheille.View
 
+import PoubelleViewModel
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -18,76 +17,23 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
-import com.example.projet_poubheille.Navigation
 import kotlinx.coroutines.delay
+import androidx.lifecycle.viewmodel.compose.viewModel
 
 
-@Composable
-fun TrashCan(
-    fillLevel: Float,
-    color: Color,
-    name: String,
-    onClick: () -> Unit,
-    icon: @Composable (() -> Unit)? = null,
-    textColor: Color
-) {
-    // Utilisation d'une colonne pour placer la poubelle et le nom sous elle
-    Column(
-        horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = Modifier
-            .width(120.dp)  // La largeur de la poubelle
-            .clickable { onClick() }
-            .padding(bottom = 16.dp)  // Espacement sous chaque poubelle
-    ) {
-        Box(
-            modifier = Modifier
-                .width(100.dp)
-                .height(300.dp)
-                .border(4.dp, textColor, RoundedCornerShape(8.dp))
-                .height(250.dp)
-                .border(4.dp, Color.Black, RoundedCornerShape(8.dp))
-                .clip(RoundedCornerShape(8.dp))
-        ) {
-            // Dessin de la poubelle avec un remplissage
-            Canvas(modifier = Modifier.matchParentSize()) {
-                val fillHeight = size.height * fillLevel
-                drawRoundRect(
-                    color = color,
-                    size = androidx.compose.ui.geometry.Size(size.width, fillHeight),
-                    topLeft = androidx.compose.ui.geometry.Offset(0f, size.height - fillHeight),
-                )
-            }
 
-            // Ajout de l'icône au centre de la poubelle
-            if (icon != null) {
-                Box(
-                    modifier = Modifier
-                        .align(Alignment.Center)
-                        .padding(16.dp)
-                ) {
-                    icon()
-                }
-            }
-        }
-        Text(
-            text = name,
-            color = textColor,
-            style = MaterialTheme.typography.bodyMedium
-        )
-    }
-}
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeView(
     navController: NavController,
     isDarkTheme: Boolean,
-    onScanClick: () -> Unit
+    onScanClick: () -> Unit,
+    viewModel: PoubelleViewModel = viewModel()
 ) {
     val textColor = if (isDarkTheme) Color.White else Color.Black
     var selectedBox by remember { mutableStateOf(0) }
     var showDialogInfoPoubelle by remember { mutableStateOf(false) }
-    val trashNames = remember { mutableStateListOf("Poubelle 1", "Poubelle 2", "Poubelle 3") }
+    val trashNames by viewModel.trashNames.collectAsState()
     var editedName by remember { mutableStateOf("") }
 
     // Remplissage des poubelles (entre 0f et 1f)
@@ -110,7 +56,7 @@ fun HomeView(
     }
     Column(modifier = Modifier.fillMaxSize()) {
         TextButton(onClick = {navController.navigate("HistoryView")}){
-            Text("Historique")
+            Text("Historique", modifier = Modifier.weight(1f).fillMaxWidth())
         }
 
         Spacer(modifier = Modifier.height(16.dp))
@@ -194,7 +140,7 @@ fun HomeView(
                         Spacer(modifier = Modifier.height(8.dp))
 
                         Button(onClick = {
-                            trashNames[selectedBox] = editedName
+                            viewModel.updateTrashName(selectedBox, editedName)
                             isEditing = false
                         }) {
                             Text("Sauvegarder")
@@ -207,6 +153,61 @@ fun HomeView(
                     Text("Fermer")
                 }
             }
+        )
+    }
+}
+
+@Composable
+fun TrashCan(
+    fillLevel: Float,
+    color: Color,
+    name: String,
+    onClick: () -> Unit,
+    icon: @Composable (() -> Unit)? = null,
+    textColor: Color
+) {
+    // Utilisation d'une colonne pour placer la poubelle et le nom sous elle
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = Modifier
+            .width(120.dp)  // La largeur de la poubelle
+            .clickable { onClick() }
+            .padding(bottom = 16.dp)  // Espacement sous chaque poubelle
+    ) {
+        Box(
+            modifier = Modifier
+                .width(100.dp)
+                .height(300.dp)
+                .border(4.dp, textColor, RoundedCornerShape(8.dp))
+                .height(250.dp)
+                .border(4.dp, Color.Black, RoundedCornerShape(8.dp))
+                .clip(RoundedCornerShape(8.dp))
+        ) {
+            // Dessin de la poubelle avec un remplissage
+            Canvas(modifier = Modifier.matchParentSize()) {
+                val fillHeight = size.height * fillLevel
+                drawRoundRect(
+                    color = color,
+                    size = androidx.compose.ui.geometry.Size(size.width, fillHeight),
+                    topLeft = androidx.compose.ui.geometry.Offset(0f, size.height - fillHeight),
+                )
+            }
+
+            // Ajout de l'icône au centre de la poubelle
+            if (icon != null) {
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.Center)
+                        .padding(16.dp)
+                ) {
+                    icon()
+                }
+            }
+        }
+        Text(
+            text = name,
+            color = textColor,
+            style = MaterialTheme.typography.bodyMedium
         )
     }
 }
