@@ -56,7 +56,8 @@ class MainActivity : ComponentActivity() {
                                 .setOrientationLocked(false)
                                 .setCameraId(0)
                             barcodeLauncher.launch(options)
-                        }
+                        },
+                        index = 1
                     )
                 }
             }
