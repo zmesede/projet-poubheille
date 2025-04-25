@@ -21,6 +21,62 @@ import androidx.navigation.NavController
 import com.example.projet_poubheille.Navigation
 import kotlinx.coroutines.delay
 
+
+@Composable
+fun TrashCan(
+    fillLevel: Float,
+    color: Color,
+    name: String,
+    onClick: () -> Unit,
+    icon: @Composable (() -> Unit)? = null,
+    textColor: Color
+) {
+    // Utilisation d'une colonne pour placer la poubelle et le nom sous elle
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = Modifier
+            .width(120.dp)  // La largeur de la poubelle
+            .clickable { onClick() }
+            .padding(bottom = 16.dp)  // Espacement sous chaque poubelle
+    ) {
+        Box(
+            modifier = Modifier
+                .width(100.dp)
+                .height(300.dp)
+                .border(4.dp, textColor, RoundedCornerShape(8.dp))
+                .height(250.dp)
+                .border(4.dp, Color.Black, RoundedCornerShape(8.dp))
+                .clip(RoundedCornerShape(8.dp))
+        ) {
+            // Dessin de la poubelle avec un remplissage
+            Canvas(modifier = Modifier.matchParentSize()) {
+                val fillHeight = size.height * fillLevel
+                drawRoundRect(
+                    color = color,
+                    size = androidx.compose.ui.geometry.Size(size.width, fillHeight),
+                    topLeft = androidx.compose.ui.geometry.Offset(0f, size.height - fillHeight),
+                )
+            }
+
+            // Ajout de l'icône au centre de la poubelle
+            if (icon != null) {
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.Center)
+                        .padding(16.dp)
+                ) {
+                    icon()
+                }
+            }
+        }
+        Text(
+            text = name,
+            color = textColor,
+            style = MaterialTheme.typography.bodyMedium
+        )
+    }
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeView(
@@ -84,12 +140,13 @@ fun HomeView(
                         },
                         icon = {
                             Icon(
-                                imageVector = Icons.Default.Delete,  // Utilisation d'une icône par défaut, tu peux choisir une autre
+                                imageVector = Icons.Default.Delete,
                                 contentDescription = "Poubelle",
                                 modifier = Modifier.size(24.dp),
-                                tint = Color.DarkGray // Couleur de l'icône
+                                tint = textColor
                             )
-                        }
+                        },
+                        textColor = textColor
                     )
                 }
             }
@@ -115,7 +172,9 @@ fun HomeView(
             title = { Text("Options pour ${trashNames[selectedBox]}") },
             text = {
                 Column {
-                    TextButton(onClick = { navController.navigate("ListProductView/$selectedBox") }) {
+                    TextButton(onClick = {
+                        navController.navigate("ListProductView/$selectedBox")
+                        showDialogInfoPoubelle = false}) {
                         Text("Afficher le contenu de la poubelle")
                     }
 
@@ -148,63 +207,6 @@ fun HomeView(
                     Text("Fermer")
                 }
             }
-        )
-    }
-}
-
-
-
-
-
-@Composable
-fun TrashCan(
-    fillLevel: Float,
-    color: Color,
-    name: String,
-    onClick: () -> Unit,
-    icon: @Composable (() -> Unit)? = null
-) {
-    // Utilisation d'une colonne pour placer la poubelle et le nom sous elle
-    Column(
-        horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = Modifier
-            .width(120.dp)  // La largeur de la poubelle
-            .clickable { onClick() }
-            .padding(bottom = 16.dp)  // Espacement sous chaque poubelle
-    ) {
-        Box(
-            modifier = Modifier
-                .width(100.dp)
-                .height(250.dp)
-                .border(4.dp, Color.Black, RoundedCornerShape(8.dp))
-                .clip(RoundedCornerShape(8.dp))
-        ) {
-            // Dessin de la poubelle avec un remplissage
-            Canvas(modifier = Modifier.matchParentSize()) {
-                val fillHeight = size.height * fillLevel
-                drawRoundRect(
-                    color = color,
-                    size = androidx.compose.ui.geometry.Size(size.width, fillHeight),
-                    topLeft = androidx.compose.ui.geometry.Offset(0f, size.height - fillHeight),
-                )
-            }
-
-            // Ajout de l'icône au centre de la poubelle
-            if (icon != null) {
-                Box(
-                    modifier = Modifier
-                        .align(Alignment.Center)
-                        .padding(16.dp)
-                ) {
-                    icon()
-                }
-            }
-        }
-
-        Text(
-            text = name,
-            color = Color.Black,
-            style = MaterialTheme.typography.bodyMedium
         )
     }
 }
