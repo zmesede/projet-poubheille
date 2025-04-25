@@ -41,4 +41,9 @@ public class ProductController {
             return "pong";
         }
     }
+    @GetMapping("/status")
+    public Mono<String> getBinStatus() {
+        return Mono.just(mqttService.getLastMessage());
+    }
+
 }
