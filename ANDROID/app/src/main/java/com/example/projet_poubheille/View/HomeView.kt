@@ -53,6 +53,9 @@ fun HomeView(
         animation.value
     }
     Column(modifier = Modifier.fillMaxSize()) {
+        TextButton(onClick = {navController.navigate("HistoryView")}){
+            Text("Historique")
+        }
 
         Spacer(modifier = Modifier.height(16.dp))
 
@@ -112,7 +115,7 @@ fun HomeView(
             title = { Text("Options pour ${trashNames[selectedBox]}") },
             text = {
                 Column {
-                    TextButton(onClick = { navController.navigate("ListProductView") }) {
+                    TextButton(onClick = { navController.navigate("ListProductView/$selectedBox") }) {
                         Text("Afficher le contenu de la poubelle")
                     }
 
@@ -172,7 +175,7 @@ fun TrashCan(
         Box(
             modifier = Modifier
                 .width(100.dp)
-                .height(200.dp)
+                .height(250.dp)
                 .border(4.dp, Color.Black, RoundedCornerShape(8.dp))
                 .clip(RoundedCornerShape(8.dp))
         ) {
