@@ -1,5 +1,6 @@
 package com.example.projet_poubheille.View
 
+import PoubelleViewModel
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
