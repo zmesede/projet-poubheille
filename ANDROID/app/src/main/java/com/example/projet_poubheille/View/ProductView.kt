@@ -136,16 +136,6 @@ fun ProductView(
                                 text = "Code-barres: $barcode",
                                 style = MaterialTheme.typography.bodyMedium
                             )
-
-                            if (productAdded) {
-                                Spacer(modifier = Modifier.height(8.dp))
-                                Text(
-                                    text = "Produit ajouté aux trois poubelles",
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = Color.Green
-                                )
-                            }
-
                             Spacer(modifier = Modifier.height(16.dp))
                         }
 

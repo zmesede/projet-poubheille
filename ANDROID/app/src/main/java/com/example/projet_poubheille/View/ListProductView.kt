@@ -2,9 +2,11 @@ package com.example.projet_poubheille.View
 
 import android.util.Log
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -17,6 +19,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
@@ -34,26 +37,49 @@ data class Product(
 )
 
 @Composable
-fun ListProductView(navController: NavController, scannedProducts: List<Product>) {
+fun ListProductView(
+    navController: NavController,
+    scannedProducts: List<Product>,
+    trashIndex: Int,
+    trashTypes: List<String> // Add this parameter
+) {
+    // Filter products that belong to this specific trash container
+    val filteredProducts = scannedProducts.filter { product ->
+        product.type == trashTypes[trashIndex]
+    }
 
-
-    LazyColumn {
-        items(scannedProducts) { product ->
-            ProductCard(
-                product = product
+    if (filteredProducts.isEmpty()) {
+        Box(
+            modifier = Modifier.fillMaxSize(),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                text = "Cette poubelle est vide",
+                style = MaterialTheme.typography.titleMedium
             )
+        }
+    } else {
+        LazyColumn {
+            items(filteredProducts) { product ->
+                ProductCard(
+                    product = product
+                ) {
+                    navController.navigate("ProductView/${product.barcode}")
+                }
+            }
         }
     }
 }
 
 @Composable
-fun ProductCard(product: Product) {
+fun ProductCard(product: Product, onClick: () -> Unit) {
     Card(
         modifier = Modifier
             .fillMaxWidth()
             .padding(8.dp),
         shape = RoundedCornerShape(8.dp),
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
+        onClick = {onClick()}
     ) {
         Row(modifier = Modifier.padding(16.dp)) {
             Column(modifier = Modifier.weight(1f)) {

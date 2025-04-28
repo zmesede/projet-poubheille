@@ -25,7 +25,10 @@ fun Navigation(
     onThemeUpdated: (Boolean) -> Unit,
     onScanClick: () -> Unit,
     scannedProducts: List<Product>,
-    onProductScanned: (Product) -> Unit
+    onProductScanned: (Product) -> Unit,
+    trashNames: List<String>,
+    trashTypes: List<String>,
+    onTrashUpdated: (Int, String, String) -> Unit
 ) {
     val currentRoute = navController.currentBackStackEntryAsState().value?.destination?.route ?: "HomePage"
 
@@ -48,7 +51,10 @@ fun Navigation(
                     navController = navController,
                     isDarkTheme = isDarkTheme,
                     onScanClick = onScanClick,
-                    scannedProducts = scannedProducts
+                    scannedProducts = scannedProducts,
+                    trashNames = trashNames,
+                    trashTypes = trashTypes,
+                    onTrashUpdated = onTrashUpdated
                 )
             }
             composable("ProductView/{barcode}") { backStackEntry ->
@@ -63,12 +69,6 @@ fun Navigation(
                     onScanClick = onScanClick
                 )
             }
-            composable("ListProductView") {
-                ListProductView(
-                    navController = navController,
-                    scannedProducts = scannedProducts
-                )
-            }
             composable("StatisticsPage") {   // 🔥 ici route = StatisticsPage
                 StatisticView(
                     navController = navController
@@ -78,6 +78,15 @@ fun Navigation(
                 SettingsView(
                     isDarkTheme = isDarkTheme,
                     onThemeUpdated = onThemeUpdated
+                )
+            }
+            composable("ListProductView/{trashIndex}") { backStackEntry ->
+                val trashIndex = backStackEntry.arguments?.getString("trashIndex")?.toIntOrNull() ?: 0
+                ListProductView(
+                    navController = navController,
+                    scannedProducts = scannedProducts,
+                    trashIndex = trashIndex,
+                    trashTypes = trashTypes
                 )
             }
         }

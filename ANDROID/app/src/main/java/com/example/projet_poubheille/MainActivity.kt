@@ -27,14 +27,42 @@ class MainActivity : ComponentActivity() {
             val isDarkTheme = rememberSaveable { mutableStateOf(loadThemePreference()) }
             val navController = rememberNavController()
             val scannedBarcode = rememberSaveable { mutableStateOf<String?>(null) }
+
+            val trashNames = rememberSaveable(
+                saver = listSaver(
+                    save = { it.toList() },
+                    restore = { mutableStateListOf(*it.toTypedArray()) }
+                )
+            ) { mutableStateListOf("Poubelle 1", "Poubelle 2", "Poubelle 3") }
+
+            val trashTypes = rememberSaveable(
+                saver = listSaver(
+                    save = { it.toList() },
+                    restore = { mutableStateListOf(*it.toTypedArray()) }
+                )
+            ) { mutableStateListOf(
+                "Recyclable - Plastique",
+                "Recyclable - Verre",
+                "Déchet Ménager"
+            ) }
+
+
             val scannedProducts = rememberSaveable(
                 saver = listSaver(
-                    save = { list -> list.map { "${it.name}|${it.barcode}" } },
+                    save = { list ->
+                        list.map { "${it.barcode}|${it.name}|${it.description}|${it.type}|${it.imageUrl ?: ""}" }
+                    },
                     restore = { items ->
                         mutableStateListOf<Product>().apply {
                             addAll(items.map { item ->
-                                val (name, barcode) = item.split("|")
-                                Product(name, barcode,type= TODO(), description = TODO())
+                                val parts = item.split("|")
+                                Product(
+                                    barcode = parts[0],
+                                    name = parts[1],
+                                    description = parts[2],
+                                    type = parts[3],
+                                    imageUrl = if (parts.size > 4 && parts[4].isNotEmpty()) parts[4] else null
+                                )
                             })
                         }
                     }
@@ -75,7 +103,14 @@ class MainActivity : ComponentActivity() {
                     scannedProducts = scannedProducts,
                     onProductScanned = { product ->
                         scannedProducts.add(product)
+                    },
+                    trashNames = trashNames, // Pass these new props
+                    trashTypes = trashTypes,
+                    onTrashUpdated = { index, name, type ->
+                        trashNames[index] = name
+                        trashTypes[index] = type
                     }
+
 
                 )
             }
