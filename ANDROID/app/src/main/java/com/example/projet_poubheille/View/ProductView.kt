@@ -69,10 +69,11 @@ fun ProductView(
                 // Ajouter automatiquement le produit aux poubelles
                 onProductScanned(
                     Product(
-                    barcode = barcode,
-                    name = response.name,
-                    description = response.description ?: "Produit scanné",
-                    type = response.type ?: "Type inconnu"
+                        barcode = barcode,
+                        name = response.name,
+                        description = response.description ?: "Produit scanné",
+                        type = response.type ?: "Type inconnu",
+                        imageUrl = response.imageUrl
                     )
                 )
                 productAdded = true
@@ -100,7 +101,9 @@ fun ProductView(
         }
     ) { paddingValues ->
         Box(
-            modifier = Modifier.padding(paddingValues).fillMaxSize(),
+            modifier = Modifier
+                .padding(paddingValues)
+                .fillMaxSize(),
             contentAlignment = Alignment.Center
         ) {
             when {
@@ -152,7 +155,7 @@ fun ProductView(
                                     contentDescription = "Image du produit",
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .height(200.dp)
+                                        .height(400.dp)
                                         .clip(RoundedCornerShape(8.dp)),
                                     contentScale = ContentScale.Crop
                                 )
