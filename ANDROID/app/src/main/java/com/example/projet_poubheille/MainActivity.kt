@@ -46,7 +46,6 @@ class MainActivity : ComponentActivity() {
                 "Déchet Ménager"
             ) }
 
-
             val scannedProducts = rememberSaveable(
                 saver = listSaver(
                     save = { list ->
@@ -75,7 +74,6 @@ class MainActivity : ComponentActivity() {
                     Log.d("BarcodeScanner", "Barcode detected: $barcode")
                     Toast.makeText(this, "Code-barres scanné: $barcode", Toast.LENGTH_SHORT).show()
                     scannedBarcode.value = barcode
-                    // 🔥 navigation directe vers ProductView
                     navController.navigate("ProductView/$barcode")
                 } else {
                     Log.d("BarcodeScanner", "Scan annulé")
@@ -104,14 +102,12 @@ class MainActivity : ComponentActivity() {
                     onProductScanned = { product ->
                         scannedProducts.add(product)
                     },
-                    trashNames = trashNames, // Pass these new props
+                    trashNames = trashNames,
                     trashTypes = trashTypes,
                     onTrashUpdated = { index, name, type ->
                         trashNames[index] = name
                         trashTypes[index] = type
                     }
-
-
                 )
             }
         }

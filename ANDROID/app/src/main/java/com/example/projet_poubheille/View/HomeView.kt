@@ -7,17 +7,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -30,21 +20,14 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateListOf
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.saveable.rememberSaveableStateHolder
-import androidx.compose.runtime.setValue
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import kotlinx.coroutines.delay
 
@@ -61,17 +44,11 @@ fun HomeView(
     val textColor = if (isDarkTheme) Color.White else Color.Black
     var selectedBox by remember { mutableStateOf(0) }
     var showDialogInfoPoubelle by remember { mutableStateOf(false) }
-
-
     var editedName by remember { mutableStateOf("") }
     var editedType by remember { mutableStateOf("") }
 
-    // Répartir les produits selon leur type
     val trashContents = remember(scannedProducts) {
-        // Créer 3 listes vides
         val contents = List(3) { mutableListOf<Product>() }
-
-        // Pour chaque produit, le mettre dans la poubelle correspondante
         scannedProducts.forEach { product ->
             for (i in 0..2) {
                 if (product.type == trashTypes[i]) {
@@ -80,11 +57,9 @@ fun HomeView(
                 }
             }
         }
-
         contents
     }
 
-    // Calculer le niveau de remplissage en fonction du nombre de produits
     val targetFillLevels = remember(trashContents) {
         trashContents.map { products ->
             if (products.isEmpty()) 0.1f
@@ -92,7 +67,6 @@ fun HomeView(
         }
     }
 
-    // Le reste de votre animation reste le même
     val animatedFillLevels = targetFillLevels.map { target ->
         var animatedValue by remember { mutableStateOf(0f) }
         val animation = animateFloatAsState(
@@ -109,7 +83,6 @@ fun HomeView(
     }
 
     Column(modifier = Modifier.fillMaxSize()) {
-        // Afficher les informations sur les produits scannés
         if (scannedProducts.isNotEmpty()) {
             Text(
                 text = "${scannedProducts.size} produit(s) scanné(s)",
@@ -121,7 +94,6 @@ fun HomeView(
         Spacer(modifier = Modifier.height(16.dp))
 
         Column(modifier = Modifier.weight(1f)) {
-            // Poubelles avec animation
             Row(
                 modifier = Modifier
                     .fillMaxSize()
@@ -136,7 +108,7 @@ fun HomeView(
                         "Recyclable - Métal" -> Color.Red
                         "Recyclable - Carton/Papier" -> Color.Blue
                         "Déchet Ménager" -> Color.Gray
-                        "Compost" -> Color(0xFF8B4513) // Marron
+                        "Compost" -> Color(0xFF8B4513)
                         else -> Color.DarkGray
                     }
 
@@ -158,13 +130,13 @@ fun HomeView(
                                 modifier = Modifier.size(24.dp),
                                 tint = Color.DarkGray
                             )
-                        }
+                        },
+                        textColor = textColor
                     )
                 }
             }
         }
 
-        // Bouton pour scanner
         Button(
             onClick = { onScanClick() },
             modifier = Modifier
@@ -175,7 +147,6 @@ fun HomeView(
         }
     }
 
-    // Dialogue pour modifier les propriétés de la poubelle
     if (showDialogInfoPoubelle) {
         var isEditing by remember { mutableStateOf(false) }
         val trashTypeOptions = listOf(
@@ -234,7 +205,6 @@ fun HomeView(
 
                         Text("Sélectionner le type de déchets:")
 
-                        // Afficher les options de type en liste radio
                         trashTypeOptions.forEachIndexed { index, type ->
                             Row(
                                 verticalAlignment = Alignment.CenterVertically,
@@ -274,7 +244,6 @@ fun HomeView(
     }
 }
 
-// Mise à jour de TrashCan pour afficher le nombre d'éléments
 @Composable
 fun TrashCan(
     fillLevel: Float,
@@ -282,7 +251,8 @@ fun TrashCan(
     name: String,
     itemCount: Int,
     onClick: () -> Unit,
-    icon: @Composable (() -> Unit)? = null
+    icon: @Composable (() -> Unit)? = null,
+    textColor: Color
 ) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -294,8 +264,8 @@ fun TrashCan(
         Box(
             modifier = Modifier
                 .width(100.dp)
-                .height(200.dp)
-                .border(4.dp, Color.Black, RoundedCornerShape(8.dp))
+                .height(300.dp)
+                .border(4.dp, textColor, RoundedCornerShape(8.dp))
                 .clip(RoundedCornerShape(8.dp))
         ) {
             Canvas(modifier = Modifier.matchParentSize()) {
@@ -317,14 +287,14 @@ fun TrashCan(
                 }
             }
 
-            // Ajouter le nombre d'éléments dans un cercle
             if (itemCount > 0) {
                 Box(
                     modifier = Modifier
                         .align(Alignment.TopEnd)
                         .padding(4.dp)
                         .size(24.dp)
-                        .background(MaterialTheme.colorScheme.primary, CircleShape),
+                        .clip(CircleShape)
+                        .background(MaterialTheme.colorScheme.primary),
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
@@ -335,7 +305,6 @@ fun TrashCan(
                 }
             }
         }
-
         Text(
             text = name,
             color = Color.Black,

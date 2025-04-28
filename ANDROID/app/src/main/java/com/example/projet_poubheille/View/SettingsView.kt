@@ -41,32 +41,12 @@ fun SettingsView(
             Text(
                 text = "Mode sombre",
                 modifier = Modifier.weight(1f),
-                color = textColor)
+                color = textColor
+            )
             Switch(
                 checked = isDarkTheme,
                 onCheckedChange = onThemeUpdated
             )
-        }
-        Row(modifier = Modifier
-            .fillMaxWidth()
-            .padding(8.dp)
-        )
-        {
-            Text(
-                text = "Gérer la liste des appareils enregistrés",
-                modifier = Modifier.weight(1f),
-                color = textColor)
-        }
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(8.dp)
-        )
-        {
-            Text(
-                text = " Se déconnecter",
-                modifier = Modifier.weight(1f),
-                color = Color.Red)
         }
     }
 }

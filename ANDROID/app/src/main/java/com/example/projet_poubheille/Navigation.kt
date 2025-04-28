@@ -69,12 +69,10 @@ fun Navigation(
                     onScanClick = onScanClick
                 )
             }
-            composable("StatisticsPage") {   // 🔥 ici route = StatisticsPage
-                StatisticView(
-                    navController = navController
-                )
+            composable("StatisticsPage") {
+                StatisticView(navController = navController)
             }
-            composable("SettingsPage") {    // 🔥 ici route = SettingsPage
+            composable("SettingsPage") {
                 SettingsView(
                     isDarkTheme = isDarkTheme,
                     onThemeUpdated = onThemeUpdated
@@ -89,14 +87,16 @@ fun Navigation(
                     trashTypes = trashTypes
                 )
             }
+            composable("HistoryView") {
+                HistoryView(navController)
+            }
         }
     }
 }
 
 @Composable
 fun BottomNavigationBar(navController: NavController) {
-    val currentDestination =
-        navController.currentBackStackEntryAsState().value?.destination?.route
+    val currentDestination = navController.currentBackStackEntryAsState().value?.destination?.route
 
     NavigationBar {
         NavigationBarItem(
@@ -110,6 +110,12 @@ fun BottomNavigationBar(navController: NavController) {
             label = { Text("Statistiques") },
             selected = currentDestination == "StatisticsPage",
             onClick = { navController.navigate("StatisticsPage") }
+        )
+        NavigationBarItem(
+            icon = { Icon(Icons.Default.AccessTime, contentDescription = "Historique") },
+            label = { Text("Historique") },
+            selected = currentDestination == "HistoryView",
+            onClick = { navController.navigate("HistoryView") }
         )
         NavigationBarItem(
             icon = { Icon(Icons.Default.Settings, contentDescription = "Paramètres") },
@@ -126,7 +132,8 @@ fun getPageTitle(route: String): String {
         "StatisticsPage" -> "Statistiques"
         "SettingsPage" -> "Paramètres"
         "ListProductView" -> "Liste des produits"
-        "ProductView/{barcode}" -> "Produit"   // 🔥 corriger ici aussi
+        "ProductView/{barcode}" -> "Produit"
+        "HistoryView" -> "Historique"
         else -> "Application"
     }
 }
