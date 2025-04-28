@@ -41,22 +41,19 @@ fun ListProductView(navController: NavController, scannedProducts: List<Product>
         items(scannedProducts) { product ->
             ProductCard(
                 product = product
-            ) {
-                navController.navigate("ProductView/${product.barcode}")
-            }
+            )
         }
     }
 }
 
 @Composable
-fun ProductCard(product: Product, onClick: () -> Unit) {
+fun ProductCard(product: Product) {
     Card(
         modifier = Modifier
             .fillMaxWidth()
             .padding(8.dp),
         shape = RoundedCornerShape(8.dp),
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
-        onClick = { onClick() }
     ) {
         Row(modifier = Modifier.padding(16.dp)) {
             Column(modifier = Modifier.weight(1f)) {

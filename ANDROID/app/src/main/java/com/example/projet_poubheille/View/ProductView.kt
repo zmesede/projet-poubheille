@@ -66,13 +66,15 @@ fun ProductView(
                 isLoading = false
                 Log.d("API", "Produit reçu: ${response.name}, image: ${response.imageUrl}")
 
+                val trashType = determineTrashType(response.packaging)
+
                 // Ajouter automatiquement le produit aux poubelles
                 onProductScanned(
                     Product(
                         barcode = barcode,
                         name = response.name,
                         description = response.description ?: "Produit scanné",
-                        type = response.type ?: "Type inconnu",
+                        type = trashType,
                         imageUrl = response.imageUrl
                     )
                 )
@@ -176,5 +178,26 @@ fun ProductView(
                 }
             }
         }
+    }
+}
+private fun determineTrashType(packaging: String?): String {
+    return when {
+        packaging == null -> "Inconnu"
+        packaging.contains("plastique", ignoreCase = true) -> "Recyclable - Plastique"
+        packaging.contains("carton", ignoreCase = true) -> "Recyclable - Carton/Papier"
+        packaging.contains("conserve", ignoreCase = true) -> "Recyclable - Métal"
+        packaging.contains("verre", ignoreCase = true) -> "Recyclable - Verre"
+        packaging.contains("brique", ignoreCase = true) -> "Recyclable - Carton/Papier"
+        packaging.contains("papier", ignoreCase = true) -> "Recyclable - Carton/Papier"
+        packaging.contains("métal", ignoreCase = true) || packaging.contains("metal", ignoreCase = true) -> "Recyclable - Métal"
+        packaging.contains("aluminium", ignoreCase = true) -> "Recyclable - Métal"
+        packaging.contains("bouteille", ignoreCase = true) && packaging.contains("plastique", ignoreCase = true) -> "Recyclable - Plastique"
+        packaging.contains("bouteille", ignoreCase = true) && packaging.contains("verre", ignoreCase = true) -> "Recyclable - Verre"
+        packaging.contains("sachet", ignoreCase = true) -> "Déchet Ménager"
+        packaging.contains("barquette", ignoreCase = true) -> "Recyclable - Plastique"
+        packaging.contains("pot", ignoreCase = true) && packaging.contains("verre", ignoreCase = true) -> "Recyclable - Verre"
+        packaging.contains("pot", ignoreCase = true) && packaging.contains("plastique", ignoreCase = true) -> "Recyclable - Plastique"
+        packaging.contains("boîte", ignoreCase = true) || packaging.contains("boite", ignoreCase = true) -> "Recyclable - Carton/Papier"
+        else -> "À Vérifier"
     }
 }

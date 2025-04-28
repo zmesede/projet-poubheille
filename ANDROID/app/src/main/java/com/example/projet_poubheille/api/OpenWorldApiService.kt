@@ -26,7 +26,8 @@ data class LocalProductResponse(
     val name: String,
     val imageUrl: String,
     val description: String?,
-    val type : String?
+    val type : String?= null,
+    val packaging: String?
 )
 
 
