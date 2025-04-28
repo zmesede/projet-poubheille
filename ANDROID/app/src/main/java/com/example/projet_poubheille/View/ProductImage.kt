@@ -17,7 +17,7 @@ fun ProductImage(imageUrl: String) {
         contentDescription = "Image du produit",
         modifier = Modifier
             .fillMaxWidth()
-            .height(200.dp)
+            .height(400.dp)
             .clip(RoundedCornerShape(8.dp)),
         contentScale = ContentScale.Crop
     )

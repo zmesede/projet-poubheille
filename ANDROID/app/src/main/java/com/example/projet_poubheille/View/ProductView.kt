@@ -31,6 +31,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
@@ -41,11 +42,18 @@ import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ProductView(barcode: String, navController: NavController,onBarcodeReset: () -> Unit) {
+fun ProductView(
+    barcode: String,
+    navController: NavController,
+    onScanClick: () -> Unit,
+    onBarcodeReset: () -> Unit,
+    onProductScanned: (Product) -> Unit // Ajouter ce paramètre
+) {
     val coroutineScope = rememberCoroutineScope()
     var localProductData by remember { mutableStateOf<LocalProductResponse?>(null) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
     var isLoading by remember { mutableStateOf(true) }
+    var productAdded by remember { mutableStateOf(false) } // Suivre si le produit a été ajouté
 
     // Appel API dans LaunchedEffect
     LaunchedEffect(barcode) {
@@ -57,6 +65,17 @@ fun ProductView(barcode: String, navController: NavController,onBarcodeReset: ()
                 localProductData = response
                 isLoading = false
                 Log.d("API", "Produit reçu: ${response.name}, image: ${response.imageUrl}")
+
+                // Ajouter automatiquement le produit aux poubelles
+                onProductScanned(
+                    Product(
+                    barcode = barcode,
+                    name = response.name,
+                    description = response.description ?: "Produit scanné",
+                    type = response.type ?: "Type inconnu"
+                    )
+                )
+                productAdded = true
             } catch (e: Exception) {
                 isLoading = false
                 errorMessage = "Erreur: ${e.message}"
@@ -65,14 +84,15 @@ fun ProductView(barcode: String, navController: NavController,onBarcodeReset: ()
         }
     }
 
-    // L'UI doit être définie **hors de LaunchedEffect**
+    // L'UI
     Scaffold(
         topBar = {
             TopAppBar(
                 title = { Text("Détails du produit") },
                 navigationIcon = {
-                    IconButton(onClick = { navController.navigate("HomePage")
-                        onBarcodeReset()}) {
+                    IconButton(onClick = {
+                        navController.popBackStack("HomePage", inclusive = false)
+                    }) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Retour")
                     }
                 }
@@ -92,8 +112,9 @@ fun ProductView(barcode: String, navController: NavController,onBarcodeReset: ()
                 ) {
                     Text(text = errorMessage!!, style = MaterialTheme.typography.bodyLarge)
                     Spacer(modifier = Modifier.height(16.dp))
-                    Button(onClick = {navController.navigate("HomePage")
-                        onBarcodeReset()}) {
+                    Button(onClick = {
+                        navController.popBackStack("HomePage", inclusive = false)
+                    }) {
                         Text("Retour")
                     }
                 }
@@ -110,6 +131,16 @@ fun ProductView(barcode: String, navController: NavController,onBarcodeReset: ()
                                 text = "Code-barres: $barcode",
                                 style = MaterialTheme.typography.bodyMedium
                             )
+
+                            if (productAdded) {
+                                Spacer(modifier = Modifier.height(8.dp))
+                                Text(
+                                    text = "Produit ajouté aux trois poubelles",
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = Color.Green
+                                )
+                            }
+
                             Spacer(modifier = Modifier.height(16.dp))
                         }
 
@@ -129,8 +160,9 @@ fun ProductView(barcode: String, navController: NavController,onBarcodeReset: ()
                                 Spacer(modifier = Modifier.height(16.dp))
 
                                 Button(
-                                    onClick = {navController.navigate("HomePage")
-                                        onBarcodeReset()},
+                                    onClick = {
+                                        onScanClick()
+                                    },
                                     modifier = Modifier.fillMaxWidth()
                                 ) {
                                     Text("Scanner un autre produit")

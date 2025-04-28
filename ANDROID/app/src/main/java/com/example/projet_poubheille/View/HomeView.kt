@@ -1,32 +1,53 @@
 package com.example.projet_poubheille.View
 
-import androidx.compose.animation.core.*
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TextField
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
-import com.example.projet_poubheille.Navigation
 import kotlinx.coroutines.delay
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeView(
     navController: NavController,
     isDarkTheme: Boolean,
-    onScanClick: () -> Unit
+    onScanClick: () -> Unit,
+    scannedProducts: List<Product> = emptyList() // Ajouter ce paramètre
 ) {
     val textColor = if (isDarkTheme) Color.White else Color.Black
     var selectedBox by remember { mutableStateOf(0) }
@@ -34,8 +55,21 @@ fun HomeView(
     val trashNames = remember { mutableStateListOf("Poubelle 1", "Poubelle 2", "Poubelle 3") }
     var editedName by remember { mutableStateOf("") }
 
-    // Remplissage des poubelles (entre 0f et 1f)
-    val targetFillLevels = listOf(0.3f, 0.5f, 0.7f)
+    // Répartir les produits scannés entre les 3 poubelles (pour test)
+    val trashContents = remember(scannedProducts) {
+        List(3) { _ -> scannedProducts.toList() }
+    }
+
+    // Recalculer le niveau de remplissage en fonction du nombre de produits
+    val targetFillLevels = remember(scannedProducts) {
+        if (scannedProducts.isEmpty()) {
+            listOf(0.1f, 0.1f, 0.1f)
+        } else {
+            // Minimum 0.1, maximum 0.9, croît avec le nombre de produits
+            val baseLevel = (0.1f + minOf(scannedProducts.size * 0.1f, 0.8f))
+            listOf(baseLevel, baseLevel, baseLevel)
+        }
+    }
 
     // Animation du remplissage
     val animatedFillLevels = targetFillLevels.map { target ->
@@ -45,14 +79,23 @@ fun HomeView(
             animationSpec = tween(durationMillis = 1000, easing = FastOutSlowInEasing)
         )
 
-        LaunchedEffect(Unit) {
+        LaunchedEffect(target) {
             delay(300) // Petit délai avant le début
             animatedValue = target
         }
 
         animation.value
     }
+
     Column(modifier = Modifier.fillMaxSize()) {
+        // Ajouter une zone pour voir combien de produits ont été scannés
+        if (scannedProducts.isNotEmpty()) {
+            Text(
+                text = "${scannedProducts.size} produit(s) scanné(s) et ajouté(s) aux poubelles",
+                modifier = Modifier.padding(16.dp),
+                style = MaterialTheme.typography.bodyLarge
+            )
+        }
 
         Spacer(modifier = Modifier.height(16.dp))
 
@@ -73,7 +116,7 @@ fun HomeView(
                             1 -> Color.Green
                             else -> Color.Blue
                         },
-                        name = trashNames[index],
+                        name = "${trashNames[index]} (${trashContents[index].size})", // Afficher le nombre d'articles
                         onClick = {
                             selectedBox = index
                             editedName = trashNames[index]
@@ -81,17 +124,16 @@ fun HomeView(
                         },
                         icon = {
                             Icon(
-                                imageVector = Icons.Default.Delete,  // Utilisation d'une icône par défaut, tu peux choisir une autre
+                                imageVector = Icons.Default.Delete,
                                 contentDescription = "Poubelle",
                                 modifier = Modifier.size(24.dp),
-                                tint = Color.DarkGray // Couleur de l'icône
+                                tint = Color.DarkGray
                             )
                         }
                     )
                 }
             }
         }
-
 
         // Bouton pour scanner un code-barres
         Button(
@@ -148,9 +190,6 @@ fun HomeView(
         )
     }
 }
-
-
-
 
 
 @Composable

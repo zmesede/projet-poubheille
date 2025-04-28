@@ -2,47 +2,37 @@ package com.example.projet_poubheille
 
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AccessTime
 import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.navigation.NavController
-import androidx.navigation.compose.rememberNavController
+import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
-import com.example.projet_poubheille.View.HomeView
-import com.example.projet_poubheille.View.ListProductView
-import com.example.projet_poubheille.View.Product
-import com.example.projet_poubheille.View.ProductViewMock
-import com.example.projet_poubheille.View.SettingsView
-import com.example.projet_poubheille.View.StatisticView
+import com.example.projet_poubheille.View.*
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun Navigation(
+    navController: NavHostController,
     isDarkTheme: Boolean,
     onThemeUpdated: (Boolean) -> Unit,
-    onScanClick: () -> Unit
+    onScanClick: () -> Unit,
+    scannedProducts: List<Product>,
+    onProductScanned: (Product) -> Unit
 ) {
-    val navController = rememberNavController()
-    val currentRoute = navController.currentBackStackEntryAsState().value?.destination?.route ?: "Accueil"
+    val currentRoute = navController.currentBackStackEntryAsState().value?.destination?.route ?: "HomePage"
 
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(text = getPageTitle(currentRoute),color = Color.Black) },
+                title = { Text(text = getPageTitle(currentRoute), color = Color.Black) },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.secondary)
             )
         },
@@ -54,26 +44,50 @@ fun Navigation(
             modifier = Modifier.padding(paddingValues)
         ) {
             composable("HomePage") {
-                HomeView(navController, isDarkTheme, onScanClick)
+                HomeView(
+                    navController = navController,
+                    isDarkTheme = isDarkTheme,
+                    onScanClick = onScanClick,
+                    scannedProducts = scannedProducts
+                )
             }
-            composable("SettingsPage") {
-                SettingsView(isDarkTheme, onThemeUpdated)
+            composable("ProductView/{barcode}") { backStackEntry ->
+                val barcode = backStackEntry.arguments?.getString("barcode") ?: ""
+                ProductView(
+                    barcode = barcode,
+                    navController = navController,
+                    onBarcodeReset = {
+                        navController.popBackStack("HomePage", inclusive = false)
+                    },
+                    onProductScanned = onProductScanned,
+                    onScanClick = onScanClick
+                )
             }
-            composable("StatisticsPage") {
-                StatisticView(navController)
+            composable("ListProductView") {
+                ListProductView(
+                    navController = navController,
+                    scannedProducts = scannedProducts
+                )
             }
-            composable("ListProductView"){ ListProductView(navController)
+            composable("StatisticsPage") {   // 🔥 ici route = StatisticsPage
+                StatisticView(
+                    navController = navController
+                )
             }
-            composable("ProductViewMock/{productName}") { backStackEntry ->
-                val productName = backStackEntry.arguments?.getString("productName") ?: "Produit inconnu"
-                ProductViewMock(productName, navController)
-            }}
+            composable("SettingsPage") {    // 🔥 ici route = SettingsPage
+                SettingsView(
+                    isDarkTheme = isDarkTheme,
+                    onThemeUpdated = onThemeUpdated
+                )
+            }
+        }
     }
 }
 
 @Composable
 fun BottomNavigationBar(navController: NavController) {
-    val currentDestination = navController.currentBackStackEntryAsState().value?.destination?.route
+    val currentDestination =
+        navController.currentBackStackEntryAsState().value?.destination?.route
 
     NavigationBar {
         NavigationBarItem(
@@ -96,13 +110,14 @@ fun BottomNavigationBar(navController: NavController) {
         )
     }
 }
+
 fun getPageTitle(route: String): String {
     return when (route) {
         "HomePage" -> "Accueil"
         "StatisticsPage" -> "Statistiques"
         "SettingsPage" -> "Paramètres"
         "ListProductView" -> "Liste des produits"
+        "ProductView/{barcode}" -> "Produit"   // 🔥 corriger ici aussi
         else -> "Application"
     }
 }
-
