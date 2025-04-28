@@ -1,45 +1,72 @@
 package com.example.projet_poubheille.View
 
-import PoubelleViewModel
-import androidx.compose.animation.core.*
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material3.*
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TextField
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import kotlinx.coroutines.delay
-import androidx.lifecycle.viewmodel.compose.viewModel
-
-
-
 
 @Composable
 fun HomeView(
     navController: NavController,
     isDarkTheme: Boolean,
     onScanClick: () -> Unit,
-    viewModel: PoubelleViewModel = viewModel()
+    scannedProducts: List<Product> = emptyList(),
+    trashNames: List<String>,
+    trashTypes: List<String>,
+    onTrashUpdated: (Int, String, String) -> Unit
 ) {
     val textColor = if (isDarkTheme) Color.White else Color.Black
     var selectedBox by remember { mutableStateOf(0) }
     var showDialogInfoPoubelle by remember { mutableStateOf(false) }
-    val trashNames by viewModel.trashNames.collectAsState()
     var editedName by remember { mutableStateOf("") }
+    var editedType by remember { mutableStateOf("") }
 
-    // Remplissage des poubelles (entre 0f et 1f)
-    val targetFillLevels = listOf(0.3f, 0.5f, 0.7f)
+    val trashContents = remember(scannedProducts) {
+        val contents = List(3) { mutableListOf<Product>() }
+        scannedProducts.forEach { product ->
+            for (i in 0..2) {
+                if (product.type == trashTypes[i]) {
+                    contents[i].add(product)
+                    break
+                }
+            }
+        }
+        contents
+    }
 
-    // Animation du remplissage
+    val targetFillLevels = remember(trashContents) {
+        trashContents.map { products ->
+            if (products.isEmpty()) 0.1f
+            else minOf(0.1f + products.size * 0.1f, 0.9f)
+        }
+    }
+
     val animatedFillLevels = targetFillLevels.map { target ->
         var animatedValue by remember { mutableStateOf(0f) }
         val animation = animateFloatAsState(
@@ -47,22 +74,26 @@ fun HomeView(
             animationSpec = tween(durationMillis = 1000, easing = FastOutSlowInEasing)
         )
 
-        LaunchedEffect(Unit) {
-            delay(300) // Petit délai avant le début
+        LaunchedEffect(target) {
+            delay(300)
             animatedValue = target
         }
 
         animation.value
     }
+
     Column(modifier = Modifier.fillMaxSize()) {
-        TextButton(onClick = {navController.navigate("HistoryView")}){
-            Text("Historique", modifier = Modifier.weight(1f).fillMaxWidth())
+        if (scannedProducts.isNotEmpty()) {
+            Text(
+                text = "${scannedProducts.size} produit(s) scanné(s)",
+                modifier = Modifier.padding(16.dp),
+                style = MaterialTheme.typography.bodyLarge
+            )
         }
 
         Spacer(modifier = Modifier.height(16.dp))
 
         Column(modifier = Modifier.weight(1f)) {
-            // Poubelles avec animation
             Row(
                 modifier = Modifier
                     .fillMaxSize()
@@ -71,17 +102,25 @@ fun HomeView(
                 verticalAlignment = Alignment.Bottom
             ) {
                 animatedFillLevels.forEachIndexed { index, fillLevel ->
+                    val trashColor = when (trashTypes[index]) {
+                        "Recyclable - Plastique" -> Color.Yellow
+                        "Recyclable - Verre" -> Color.Green
+                        "Recyclable - Métal" -> Color.Red
+                        "Recyclable - Carton/Papier" -> Color.Blue
+                        "Déchet Ménager" -> Color.Gray
+                        "Compost" -> Color(0xFF8B4513)
+                        else -> Color.DarkGray
+                    }
+
                     TrashCan(
                         fillLevel = fillLevel,
-                        color = when (index) {
-                            0 -> Color.Red
-                            1 -> Color.Green
-                            else -> Color.Blue
-                        },
-                        name = trashNames[index],
+                        color = trashColor,
+                        name = "${trashNames[index]}\n(${trashTypes[index]})",
+                        itemCount = trashContents[index].size,
                         onClick = {
                             selectedBox = index
                             editedName = trashNames[index]
+                            editedType = trashTypes[index]
                             showDialogInfoPoubelle = true
                         },
                         icon = {
@@ -89,7 +128,7 @@ fun HomeView(
                                 imageVector = Icons.Default.Delete,
                                 contentDescription = "Poubelle",
                                 modifier = Modifier.size(24.dp),
-                                tint = textColor
+                                tint = Color.DarkGray
                             )
                         },
                         textColor = textColor
@@ -98,8 +137,6 @@ fun HomeView(
             }
         }
 
-
-        // Bouton pour scanner un code-barres
         Button(
             onClick = { onScanClick() },
             modifier = Modifier
@@ -112,37 +149,87 @@ fun HomeView(
 
     if (showDialogInfoPoubelle) {
         var isEditing by remember { mutableStateOf(false) }
+        val trashTypeOptions = listOf(
+            "Recyclable - Plastique",
+            "Recyclable - Verre",
+            "Recyclable - Métal",
+            "Recyclable - Carton/Papier",
+            "Déchet Ménager",
+            "Compost",
+            "À Vérifier"
+        )
+        var selectedTypeIndex by remember { mutableStateOf(trashTypeOptions.indexOf(trashTypes[selectedBox])) }
 
         AlertDialog(
             onDismissRequest = { showDialogInfoPoubelle = false },
             title = { Text("Options pour ${trashNames[selectedBox]}") },
             text = {
                 Column {
+                    Text(
+                        text = "Type actuel: ${trashTypes[selectedBox]}",
+                        style = MaterialTheme.typography.bodyLarge
+                    )
+
+                    Spacer(modifier = Modifier.height(8.dp))
+
+                    Text(
+                        text = "Contient ${trashContents[selectedBox].size} produit(s)",
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+
+                    Spacer(modifier = Modifier.height(16.dp))
+
                     TextButton(onClick = {
-                        navController.navigate("ListProductView/$selectedBox")
-                        showDialogInfoPoubelle = false}) {
+                        navController.navigate("ListProductView/${selectedBox}")
+                    }) {
                         Text("Afficher le contenu de la poubelle")
                     }
 
                     Spacer(modifier = Modifier.height(8.dp))
 
                     TextButton(onClick = { isEditing = true }) {
-                        Text("Renommer la poubelle")
+                        Text("Modifier la poubelle")
                     }
 
                     if (isEditing) {
+                        Spacer(modifier = Modifier.height(8.dp))
+
                         TextField(
                             value = editedName,
                             onValueChange = { editedName = it },
-                            label = { Text("Nom") }
+                            label = { Text("Nom") },
+                            modifier = Modifier.fillMaxWidth()
                         )
+
+                        Spacer(modifier = Modifier.height(16.dp))
+
+                        Text("Sélectionner le type de déchets:")
+
+                        trashTypeOptions.forEachIndexed { index, type ->
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clickable { selectedTypeIndex = index }
+                                    .padding(vertical = 8.dp)
+                            ) {
+                                RadioButton(
+                                    selected = index == selectedTypeIndex,
+                                    onClick = { selectedTypeIndex = index }
+                                )
+                                Text(text = type)
+                            }
+                        }
 
                         Spacer(modifier = Modifier.height(8.dp))
 
-                        Button(onClick = {
-                            viewModel.updateTrashName(selectedBox, editedName)
-                            isEditing = false
-                        }) {
+                        Button(
+                            onClick = {
+                                onTrashUpdated(selectedBox, editedName, trashTypeOptions[selectedTypeIndex])
+                                isEditing = false
+                            },
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
                             Text("Sauvegarder")
                         }
                     }
@@ -162,28 +249,25 @@ fun TrashCan(
     fillLevel: Float,
     color: Color,
     name: String,
+    itemCount: Int,
     onClick: () -> Unit,
     icon: @Composable (() -> Unit)? = null,
     textColor: Color
 ) {
-    // Utilisation d'une colonne pour placer la poubelle et le nom sous elle
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier
-            .width(120.dp)  // La largeur de la poubelle
+            .width(120.dp)
             .clickable { onClick() }
-            .padding(bottom = 16.dp)  // Espacement sous chaque poubelle
+            .padding(bottom = 16.dp)
     ) {
         Box(
             modifier = Modifier
                 .width(100.dp)
                 .height(300.dp)
                 .border(4.dp, textColor, RoundedCornerShape(8.dp))
-                .height(250.dp)
-                .border(4.dp, Color.Black, RoundedCornerShape(8.dp))
                 .clip(RoundedCornerShape(8.dp))
         ) {
-            // Dessin de la poubelle avec un remplissage
             Canvas(modifier = Modifier.matchParentSize()) {
                 val fillHeight = size.height * fillLevel
                 drawRoundRect(
@@ -193,7 +277,6 @@ fun TrashCan(
                 )
             }
 
-            // Ajout de l'icône au centre de la poubelle
             if (icon != null) {
                 Box(
                     modifier = Modifier
@@ -203,11 +286,30 @@ fun TrashCan(
                     icon()
                 }
             }
+
+            if (itemCount > 0) {
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .padding(4.dp)
+                        .size(24.dp)
+                        .clip(CircleShape)
+                        .background(MaterialTheme.colorScheme.primary),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = itemCount.toString(),
+                        color = Color.White,
+                        style = MaterialTheme.typography.bodySmall
+                    )
+                }
+            }
         }
         Text(
             text = name,
-            color = textColor,
-            style = MaterialTheme.typography.bodyMedium
+            color = Color.Black,
+            style = MaterialTheme.typography.bodyMedium,
+            textAlign = TextAlign.Center
         )
     }
 }
