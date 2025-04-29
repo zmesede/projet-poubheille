@@ -24,7 +24,7 @@ import androidx.navigation.NavController
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ProductViewMock(productName: String, navController: NavController, index: Int, viewModel: PoubelleViewModel = viewModel()
+fun ProductViewMock(productName: String, navController: NavController,
 ) {
     Scaffold(
         topBar = {

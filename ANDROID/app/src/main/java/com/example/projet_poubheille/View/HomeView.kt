@@ -9,6 +9,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowForwardIos
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.*
@@ -39,6 +40,11 @@ fun HomeView(
     val trashNames by viewModel.trashNames.collectAsState()
     var editedName by remember { mutableStateOf("") }
 
+    val recentHistory = listOf(
+        HistoryItem("28/04/2025", "Bouteille en plastique", 3),
+        HistoryItem("27/04/2025", "Restes alimentaires", 2),
+        HistoryItem("27/04/2025", "Canette", 3)
+    )
     // Remplissage des poubelles (entre 0f et 1f)
     val targetFillLevels = listOf(0.3f, 0.5f, 0.7f)
 
@@ -60,7 +66,25 @@ fun HomeView(
     Column(modifier = Modifier.fillMaxSize()) {
         TextButton(onClick = {navController.navigate("HistoryView")}){
             Text("Historique", modifier = Modifier.weight(1f).fillMaxWidth())
+            Icon(Icons.Default.ArrowForwardIos, "Historyview")
         }
+        // Historique récent (mocké)
+        Spacer(modifier = Modifier.height(8.dp))
+
+        recentHistory.forEach { item ->
+            Card(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 4.dp),
+                elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)            ) {
+                Column(modifier = Modifier.padding(12.dp)) {
+                    Text(text = "Produit : ${item.productName}", style = MaterialTheme.typography.bodyLarge)
+                    Text(text = "Poubelle : ${trashNames[item.trashType-1]}", style = MaterialTheme.typography.bodySmall)
+                    Text(text = "Date : ${item.date}", style = MaterialTheme.typography.bodySmall)
+                }
+            }
+        }
+
 
         Spacer(modifier = Modifier.height(16.dp))
 
@@ -237,7 +261,7 @@ fun TrashCan(
                 .offset(y = (-4).dp)
                 .width(32.dp)
                 .height(10.dp)
-                .background(Color.DarkGray, RoundedCornerShape(4.dp))
+                .background(Color.LightGray, RoundedCornerShape(4.dp))
         )
 
         Spacer(modifier = Modifier.height(4.dp))
