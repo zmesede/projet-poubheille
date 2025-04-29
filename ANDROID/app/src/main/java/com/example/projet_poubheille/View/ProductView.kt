@@ -31,6 +31,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
@@ -41,11 +42,18 @@ import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ProductView(barcode: String, navController: NavController,onBarcodeReset: () -> Unit) {
+fun ProductView(
+    barcode: String,
+    navController: NavController,
+    onScanClick: () -> Unit,
+    onBarcodeReset: () -> Unit,
+    onProductScanned: (Product) -> Unit // Ajouter ce paramètre
+) {
     val coroutineScope = rememberCoroutineScope()
     var localProductData by remember { mutableStateOf<LocalProductResponse?>(null) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
     var isLoading by remember { mutableStateOf(true) }
+    var productAdded by remember { mutableStateOf(false) } // Suivre si le produit a été ajouté
 
     // Appel API dans LaunchedEffect
     LaunchedEffect(barcode) {
@@ -57,6 +65,20 @@ fun ProductView(barcode: String, navController: NavController,onBarcodeReset: ()
                 localProductData = response
                 isLoading = false
                 Log.d("API", "Produit reçu: ${response.name}, image: ${response.imageUrl}")
+
+                val trashType = determineTrashType(response.packaging)
+
+                // Ajouter automatiquement le produit aux poubelles
+                onProductScanned(
+                    Product(
+                        barcode = barcode,
+                        name = response.name,
+                        description = response.description ?: "Produit scanné",
+                        type = trashType,
+                        imageUrl = response.imageUrl
+                    )
+                )
+                productAdded = true
             } catch (e: Exception) {
                 isLoading = false
                 errorMessage = "Erreur: ${e.message}"
@@ -65,14 +87,15 @@ fun ProductView(barcode: String, navController: NavController,onBarcodeReset: ()
         }
     }
 
-    // L'UI doit être définie **hors de LaunchedEffect**
+    // L'UI
     Scaffold(
         topBar = {
             TopAppBar(
                 title = { Text("Détails du produit") },
                 navigationIcon = {
-                    IconButton(onClick = { navController.navigate("HomePage")
-                        onBarcodeReset()}) {
+                    IconButton(onClick = {
+                        navController.popBackStack("HomePage", inclusive = false)
+                    }) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Retour")
                     }
                 }
@@ -80,7 +103,9 @@ fun ProductView(barcode: String, navController: NavController,onBarcodeReset: ()
         }
     ) { paddingValues ->
         Box(
-            modifier = Modifier.padding(paddingValues).fillMaxSize(),
+            modifier = Modifier
+                .padding(paddingValues)
+                .fillMaxSize(),
             contentAlignment = Alignment.Center
         ) {
             when {
@@ -92,8 +117,9 @@ fun ProductView(barcode: String, navController: NavController,onBarcodeReset: ()
                 ) {
                     Text(text = errorMessage!!, style = MaterialTheme.typography.bodyLarge)
                     Spacer(modifier = Modifier.height(16.dp))
-                    Button(onClick = {navController.navigate("HomePage")
-                        onBarcodeReset()}) {
+                    Button(onClick = {
+                        navController.popBackStack("HomePage", inclusive = false)
+                    }) {
                         Text("Retour")
                     }
                 }
@@ -121,7 +147,7 @@ fun ProductView(barcode: String, navController: NavController,onBarcodeReset: ()
                                     contentDescription = "Image du produit",
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .height(200.dp)
+                                        .height(400.dp)
                                         .clip(RoundedCornerShape(8.dp)),
                                     contentScale = ContentScale.Crop
                                 )
@@ -129,8 +155,9 @@ fun ProductView(barcode: String, navController: NavController,onBarcodeReset: ()
                                 Spacer(modifier = Modifier.height(16.dp))
 
                                 Button(
-                                    onClick = {navController.navigate("HomePage")
-                                        onBarcodeReset()},
+                                    onClick = {
+                                        onScanClick()
+                                    },
                                     modifier = Modifier.fillMaxWidth()
                                 ) {
                                     Text("Scanner un autre produit")
@@ -141,5 +168,26 @@ fun ProductView(barcode: String, navController: NavController,onBarcodeReset: ()
                 }
             }
         }
+    }
+}
+private fun determineTrashType(packaging: String?): String {
+    return when {
+        packaging == null -> "Inconnu"
+        packaging.contains("plastique", ignoreCase = true) -> "Recyclable - Plastique"
+        packaging.contains("carton", ignoreCase = true) -> "Recyclable - Carton/Papier"
+        packaging.contains("conserve", ignoreCase = true) -> "Recyclable - Métal"
+        packaging.contains("verre", ignoreCase = true) -> "Recyclable - Verre"
+        packaging.contains("brique", ignoreCase = true) -> "Recyclable - Carton/Papier"
+        packaging.contains("papier", ignoreCase = true) -> "Recyclable - Carton/Papier"
+        packaging.contains("métal", ignoreCase = true) || packaging.contains("metal", ignoreCase = true) -> "Recyclable - Métal"
+        packaging.contains("aluminium", ignoreCase = true) -> "Recyclable - Métal"
+        packaging.contains("bouteille", ignoreCase = true) && packaging.contains("plastique", ignoreCase = true) -> "Recyclable - Plastique"
+        packaging.contains("bouteille", ignoreCase = true) && packaging.contains("verre", ignoreCase = true) -> "Recyclable - Verre"
+        packaging.contains("sachet", ignoreCase = true) -> "Déchet Ménager"
+        packaging.contains("barquette", ignoreCase = true) -> "Recyclable - Plastique"
+        packaging.contains("pot", ignoreCase = true) && packaging.contains("verre", ignoreCase = true) -> "Recyclable - Verre"
+        packaging.contains("pot", ignoreCase = true) && packaging.contains("plastique", ignoreCase = true) -> "Recyclable - Plastique"
+        packaging.contains("boîte", ignoreCase = true) || packaging.contains("boite", ignoreCase = true) -> "Recyclable - Carton/Papier"
+        else -> "À Vérifier"
     }
 }

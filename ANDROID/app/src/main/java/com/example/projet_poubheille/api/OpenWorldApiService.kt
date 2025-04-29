@@ -18,13 +18,18 @@ data class Product(
     val product_name: String? = null,
     val packaging: String? = null,
     val ingredients_text_fr: String? = null,
-    val image_url: String? = null
+    val image_url: String? = null,
+    val type : String?=null
 )
 
 data class LocalProductResponse(
     val name: String,
-    val imageUrl: String
+    val imageUrl: String,
+    val description: String?,
+    val type : String?= null,
+    val packaging: String?
 )
+
 
 interface OpenFoodFactsApi {
     @GET("api/products/{barcode}")
@@ -42,7 +47,7 @@ object RetrofitInstance {
         .build()
 
     val retrofit = Retrofit.Builder()
-        .baseUrl("https://3463-185-223-151-250.ngrok-free.app")
+        .baseUrl("https://96aa-2a02-8440-912b-b762-d4fb-5d9-5c88-dee4.ngrok-free.app")
         .client(client)
         .addConverterFactory(GsonConverterFactory.create())
         .build()
