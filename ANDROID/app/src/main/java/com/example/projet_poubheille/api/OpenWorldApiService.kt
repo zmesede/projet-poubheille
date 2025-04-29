@@ -30,7 +30,6 @@ data class LocalProductResponse(
     val packaging: String?
 )
 
-
 interface OpenFoodFactsApi {
     @GET("api/products/{barcode}")
     suspend fun getLocalProduct(@Path("barcode") barcode: String): LocalProductResponse

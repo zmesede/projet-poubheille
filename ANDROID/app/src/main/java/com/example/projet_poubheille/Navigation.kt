@@ -28,7 +28,8 @@ fun Navigation(
     onProductScanned: (Product) -> Unit,
     trashNames: List<String>,
     trashTypes: List<String>,
-    onTrashUpdated: (Int, String, String) -> Unit
+    onTrashUpdated: (Int, String, String) -> Unit,
+    saveScannedProducts: (List<Product>) -> Unit
 ) {
     val currentRoute = navController.currentBackStackEntryAsState().value?.destination?.route ?: "HomePage"
 
@@ -54,7 +55,8 @@ fun Navigation(
                     scannedProducts = scannedProducts,
                     trashNames = trashNames,
                     trashTypes = trashTypes,
-                    onTrashUpdated = onTrashUpdated
+                    onTrashUpdated = onTrashUpdated,
+                    onProductScanned = onProductScanned
                 )
             }
             composable("ProductView/{barcode}") { backStackEntry ->

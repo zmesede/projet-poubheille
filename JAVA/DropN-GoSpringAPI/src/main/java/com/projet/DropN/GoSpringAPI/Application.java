@@ -16,10 +16,4 @@ public class Application {
 		SpringApplication.run(Application.class, args);
 	}
 
-	@Bean
-	public CommandLineRunner initMqtt() {
-		return args -> {
-			mqttService.init();
-		};
-	}
 }
