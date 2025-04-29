@@ -1,11 +1,9 @@
 import android.app.Application
 import android.content.Context
 import androidx.lifecycle.*
-import com.example.projet_poubheille.PoubelleDataStore
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.launch
 
 class PoubelleViewModel(application: Application) : AndroidViewModel(application) {
         private val _trashNames = MutableStateFlow(

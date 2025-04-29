@@ -28,7 +28,6 @@ fun Navigation(
     isDarkTheme: Boolean,
     onThemeUpdated: (Boolean) -> Unit,
     onScanClick: () -> Unit,
-    index: Int
 ) {
     val navController = rememberNavController()
     val currentRoute = navController.currentBackStackEntryAsState().value?.destination?.route ?: "HomePage"
@@ -44,7 +43,7 @@ fun Navigation(
                     )
                 },
                 colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.secondary
+                    containerColor = Color.LightGray
                 )
             )
         },
