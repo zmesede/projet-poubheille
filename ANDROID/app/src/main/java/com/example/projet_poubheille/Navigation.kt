@@ -52,9 +52,6 @@ fun Navigation(
                     isDarkTheme = isDarkTheme,
                     onScanClick = onScanClick,
                     scannedProducts = scannedProducts,
-                    trashNames = trashNames,
-                    trashTypes = trashTypes,
-                    onTrashUpdated = onTrashUpdated
                 )
             }
             composable("ProductView/{barcode}") { backStackEntry ->
@@ -87,9 +84,6 @@ fun Navigation(
                     trashTypes = trashTypes
                 )
             }
-            composable("HistoryView") {
-                HistoryView(navController)
-            }
         }
     }
 }
@@ -110,12 +104,6 @@ fun BottomNavigationBar(navController: NavController) {
             label = { Text("Statistiques") },
             selected = currentDestination == "StatisticsPage",
             onClick = { navController.navigate("StatisticsPage") }
-        )
-        NavigationBarItem(
-            icon = { Icon(Icons.Default.AccessTime, contentDescription = "Historique") },
-            label = { Text("Historique") },
-            selected = currentDestination == "HistoryView",
-            onClick = { navController.navigate("HistoryView") }
         )
         NavigationBarItem(
             icon = { Icon(Icons.Default.Settings, contentDescription = "Paramètres") },

@@ -1,31 +1,49 @@
 import android.app.Application
 import android.content.Context
-import androidx.lifecycle.*
+import androidx.lifecycle.AndroidViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 class PoubelleViewModel(application: Application) : AndroidViewModel(application) {
-        private val _trashNames = MutableStateFlow(
-            loadTrashNames() ?: mutableListOf("Poubelle 1", "Poubelle 2", "Poubelle 3")
-        )
-        val trashNames: StateFlow<List<String>> = _trashNames.asStateFlow()
+    private val prefs = application.getSharedPreferences("prefs", Context.MODE_PRIVATE)
 
-        fun updateTrashName(index: Int, newName: String) {
-            val updated = _trashNames.value.toMutableList()
-            updated[index] = newName
-            _trashNames.value = updated
-            saveTrashNames(updated)
-        }
+    private val _trashNames = MutableStateFlow(
+        loadList("trashNames") ?: listOf("Poubelle 1", "Poubelle 2", "Poubelle 3")
+    )
+    val trashNames: StateFlow<List<String>> = _trashNames.asStateFlow()
 
-        private fun saveTrashNames(list: List<String>) {
-            val prefs = getApplication<Application>().getSharedPreferences("prefs", Context.MODE_PRIVATE)
-            prefs.edit().putString("trashNames", list.joinToString("|")).apply()
-        }
+    private val _trashTypes = MutableStateFlow(
+        loadList("trashTypes") ?: listOf(
+            "Recyclable - Plastique",
+            "Recyclable - Verre",
+            "Recyclable - Métal",
+            "Recyclable - Carton/Papier",
+            "Déchet Ménager",
+            "Compost",
+            "À Vérifier")
+    )
+    val trashTypes: StateFlow<List<String>> = _trashTypes.asStateFlow()
 
-        private fun loadTrashNames(): MutableList<String>? {
-            val prefs = getApplication<Application>().getSharedPreferences("prefs", Context.MODE_PRIVATE)
-            return prefs.getString("trashNames", null)?.split("|")?.toMutableList()
-        }
+    fun updateTrash(index: Int, newName: String, newType: String) {
+        val updatedNames = _trashNames.value.toMutableList()
+        val updatedTypes = _trashTypes.value.toMutableList()
+
+        updatedNames[index] = newName
+        updatedTypes[index] = newType
+
+        _trashNames.value = updatedNames
+        _trashTypes.value = updatedTypes
+
+        saveList("trashNames", updatedNames)
+        saveList("trashTypes", updatedTypes)
     }
 
+    private fun saveList(key: String, list: List<String>) {
+        prefs.edit().putString(key, list.joinToString("|")).apply()
+    }
+
+    private fun loadList(key: String): List<String>? {
+        return prefs.getString(key, null)?.split("|")
+    }
+}
