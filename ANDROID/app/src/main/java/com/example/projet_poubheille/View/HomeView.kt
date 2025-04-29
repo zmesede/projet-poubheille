@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowForwardIos
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -29,9 +28,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import kotlinx.coroutines.delay
 
@@ -52,7 +49,7 @@ fun HomeView(
     var editedType by remember { mutableStateOf("") }
 
     val recentHistory = listOf(
-        HistoryItem("28/04/2025", "Bouteille en plastique", 3),
+        HistoryItem("28/04/2025", "Bouteille en plastique", 1),
         HistoryItem("27/04/2025", "Restes alimentaires", 2),
         HistoryItem("27/04/2025", "Canette", 3)
     )
@@ -149,14 +146,14 @@ fun HomeView(
                             editedType = trashTypes[index]
                             showDialogInfoPoubelle = true
                         },
-                        icon = {
+                        /*icon = {
                             Icon(
                                 imageVector = Icons.Default.Delete,
                                 contentDescription = "Poubelle",
                                 modifier = Modifier.size(24.dp),
                                 tint = Color.DarkGray
                             )
-                        },
+                        }*/
                         textColor = textColor
                     )
                 }
@@ -277,7 +274,6 @@ fun TrashCan(
     name: String,
     itemCount: Int,
     onClick: () -> Unit,
-    icon: @Composable (() -> Unit)? = null,
     textColor: Color
 ) {
     Column(
@@ -305,7 +301,7 @@ fun TrashCan(
             )
         }
 
-        // Corps
+        // Corps de la poubelle
         Box(
             modifier = Modifier
                 .width(100.dp)
@@ -323,62 +319,58 @@ fun TrashCan(
                 )
             }
 
-            if (icon != null) {
-                icon?.let {
-                    Box(
-                        modifier = Modifier
-                            .align(Alignment.Center)
-                            .padding(8.dp)
-                    ) {
-                        it()
-                    }
-                }
-
-                if (itemCount > 0) {
-                    Box(
-                        modifier = Modifier
-                            .align(Alignment.TopEnd)
-                            .padding(4.dp)
-                            .size(24.dp)
-                            .clip(CircleShape)
-                            .background(MaterialTheme.colorScheme.primary),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            text = itemCount.toString(),
-                            color = Color.White,
-                            style = MaterialTheme.typography.bodySmall
-                        )
-                    }
+            if (itemCount > 0) {
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .padding(4.dp)
+                        .size(24.dp)
+                        .clip(CircleShape)
+                        .background(MaterialTheme.colorScheme.primary),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = itemCount.toString(),
+                        color = Color.White,
+                        style = MaterialTheme.typography.bodySmall
+                    )
                 }
             }
+        }
 
-            // Pied de la poubelle
-            Box(
-                modifier = Modifier
-                    .width(100.dp)
-                    .height(8.dp)
-                    .background(Color(0xFF444444), RoundedCornerShape(4.dp))
-            )
+        // Pied de la poubelle
+        Box(
+            modifier = Modifier
+                .width(100.dp)
+                .height(8.dp)
+                .background(Color(0xFF444444), RoundedCornerShape(4.dp))
+        )
 
-            // Pédale
-            Box(
-                modifier = Modifier
-                    .offset(y = (-4).dp)
-                    .width(32.dp)
-                    .height(10.dp)
-                    .background(Color.LightGray, RoundedCornerShape(4.dp))
-            )
+        // Pédale
+        Box(
+            modifier = Modifier
+                .offset(y = (-4).dp)
+                .width(32.dp)
+                .height(10.dp)
+                .background(Color.LightGray, RoundedCornerShape(4.dp))
+        )
 
-            Spacer(modifier = Modifier.height(4.dp))
+        Spacer(modifier = Modifier.height(4.dp))
 
-            // Nom de la poubelle
+        Box(
+            modifier = Modifier
+                .height(50.dp) // Hauteur fixe (ajuste si besoin)
+                .padding(horizontal = 4.dp),
+            contentAlignment = Alignment.Center
+        ) { Row {  }
             Text(
                 text = name,
                 color = textColor,
-                style = MaterialTheme.typography.bodyMedium
+                style = MaterialTheme.typography.bodySmall,
+                maxLines = 3
             )
         }
+
     }
 }
 
