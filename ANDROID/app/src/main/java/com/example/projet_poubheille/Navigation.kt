@@ -66,7 +66,7 @@ fun Navigation(
             }
             composable("ProductViewMock/{productName}") { backStackEntry ->
                 val productName = backStackEntry.arguments?.getString("productName") ?: "Produit inconnu"
-                ProductViewMock(productName, navController, index)
+                ProductViewMock(productName, navController)
             }
             composable("ListProductView/{index}") { backStackEntry ->
                 val index = backStackEntry.arguments?.getString("index")?.toIntOrNull() ?: 0
