@@ -48,11 +48,6 @@ fun HomeView(
     var editedName by remember { mutableStateOf("") }
     var editedType by remember { mutableStateOf("") }
 
-    val recentHistory = listOf(
-        HistoryItem("28/04/2025", "Bouteille en plastique", 1),
-        HistoryItem("27/04/2025", "Restes alimentaires", 2),
-        HistoryItem("27/04/2025", "Canette", 3)
-    )
     val trashContents = remember(scannedProducts) {
         val contents = List(3) { mutableListOf<Product>() }
         scannedProducts.forEach { product ->
@@ -95,25 +90,7 @@ fun HomeView(
                 modifier = Modifier.padding(16.dp),
                 style = MaterialTheme.typography.bodyLarge
             )
-        } else {
-        // Historique récent (mocké)
-        Spacer(modifier = Modifier.height(8.dp))
-
-        recentHistory.forEach { item ->
-            Card(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 4.dp),
-                elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)            ) {
-                Column(modifier = Modifier.padding(12.dp)) {
-                    Text(text = "Produit : ${item.productName}", style = MaterialTheme.typography.bodyLarge)
-                    Text(text = "Poubelle : ${trashNames[item.trashType-1]}", style = MaterialTheme.typography.bodySmall)
-                    Text(text = "Date : ${item.date}", style = MaterialTheme.typography.bodySmall)
-                }
-            }
-        }}
-
-
+        }
         Spacer(modifier = Modifier.height(16.dp))
 
         Column(modifier = Modifier.weight(0.65f)) {

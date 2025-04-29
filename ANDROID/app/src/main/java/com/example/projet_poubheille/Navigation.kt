@@ -87,9 +87,6 @@ fun Navigation(
                     trashTypes = trashTypes
                 )
             }
-            composable("HistoryView") {
-                HistoryView(navController)
-            }
         }
     }
 }
@@ -112,12 +109,6 @@ fun BottomNavigationBar(navController: NavController) {
             onClick = { navController.navigate("StatisticsPage") }
         )
         NavigationBarItem(
-            icon = { Icon(Icons.Default.AccessTime, contentDescription = "Historique") },
-            label = { Text("Historique") },
-            selected = currentDestination == "HistoryView",
-            onClick = { navController.navigate("HistoryView") }
-        )
-        NavigationBarItem(
             icon = { Icon(Icons.Default.Settings, contentDescription = "Paramètres") },
             label = { Text("Paramètres") },
             selected = currentDestination == "SettingsPage",
@@ -133,7 +124,6 @@ fun getPageTitle(route: String): String {
         "SettingsPage" -> "Paramètres"
         "ListProductView" -> "Liste des produits"
         "ProductView/{barcode}" -> "Produit"
-        "HistoryView" -> "Historique"
         else -> "Application"
     }
 }
