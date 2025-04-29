@@ -13,13 +13,17 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
+import androidx.compose.material3.Snackbar
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
@@ -30,7 +34,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import com.example.projet_poubheille.api.TrashStatusService
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 @Composable
 fun HomeView(
@@ -47,6 +53,14 @@ fun HomeView(
     var showDialogInfoPoubelle by remember { mutableStateOf(false) }
     var editedName by remember { mutableStateOf("") }
     var editedType by remember { mutableStateOf("") }
+    val coroutineScope = rememberCoroutineScope()
+
+    // États pour la vérification du statut des poubelles
+    var isCheckingStatus by remember { mutableStateOf(false) }
+    var binStatus by remember { mutableStateOf<String?>(null) }
+    var showStatusSnackbar by remember { mutableStateOf(false) }
+    var showFullBinDialog by remember { mutableStateOf(false) }
+
 
     val trashContents = remember(scannedProducts) {
         val contents = List(3) { mutableListOf<Product>() }
@@ -83,68 +97,139 @@ fun HomeView(
         animation.value
     }
 
-    Column(modifier = Modifier.fillMaxSize()) {
-        if (scannedProducts.isNotEmpty()) {
-            Text(
-                text = "${scannedProducts.size} produit(s) scanné(s)",
-                modifier = Modifier.padding(16.dp),
-                style = MaterialTheme.typography.bodyLarge
-            )
-        }
-        Spacer(modifier = Modifier.height(16.dp))
+    Box(modifier = Modifier.fillMaxSize()) {
+        Column(modifier = Modifier.fillMaxSize()) {
+            if (scannedProducts.isNotEmpty()) {
+                Text(
+                    text = "${scannedProducts.size} produit(s) scanné(s)",
+                    modifier = Modifier.padding(16.dp),
+                    style = MaterialTheme.typography.bodyLarge
+                )
+            }
+            Spacer(modifier = Modifier.height(8.dp))
 
-        Column(modifier = Modifier.weight(0.65f)) {
-            Row(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(bottom = 8.dp),
-                horizontalArrangement = Arrangement.SpaceEvenly,
-                verticalAlignment = Alignment.Bottom
-            ) {
-                animatedFillLevels.forEachIndexed { index, fillLevel ->
-                    val trashColor = when (trashTypes[index]) {
-                        "Recyclable - Plastique" -> Color.Yellow
-                        "Recyclable - Verre" -> Color.Green
-                        "Recyclable - Métal" -> Color.Red
-                        "Recyclable - Carton/Papier" -> Color.Blue
-                        "Déchet Ménager" -> Color.Gray
-                        "Compost" -> Color(0xFF8B4513)
-                        else -> Color.DarkGray
+            // Bouton de vérification de l'état des poubelles
+            Button(
+                onClick = {
+                    coroutineScope.launch {
+                        isCheckingStatus = true
+                        try {
+                            val isFull = TrashStatusService.checkIfBinIsFull()
+                            if (isFull) {
+                                showFullBinDialog = true
+                            } else {
+                                binStatus = "La poubelle n'est pas pleine"
+                                showStatusSnackbar = true
+                                delay(5000)
+                                showStatusSnackbar = false
+                            }
+                        } catch (e: Exception) {
+                            binStatus = "Erreur: Impossible de vérifier l'état"
+                            showStatusSnackbar = true
+                            delay(5000)
+                            showStatusSnackbar = false
+                        } finally {
+                            isCheckingStatus = false
+                        }
                     }
-
-                    TrashCan(
-                        fillLevel = fillLevel,
-                        color = trashColor,
-                        name = "${trashNames[index]}\n(${trashTypes[index]})",
-                        itemCount = trashContents[index].size,
-                        onClick = {
-                            selectedBox = index
-                            editedName = trashNames[index]
-                            editedType = trashTypes[index]
-                            showDialogInfoPoubelle = true
-                        },
-                        /*icon = {
-                            Icon(
-                                imageVector = Icons.Default.Delete,
-                                contentDescription = "Poubelle",
-                                modifier = Modifier.size(24.dp),
-                                tint = Color.DarkGray
-                            )
-                        }*/
-                        textColor = textColor
-                    )
+                },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp)
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.Center
+                ) {
+                    if (isCheckingStatus) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(24.dp),
+                            strokeWidth = 2.dp,
+                            color = Color.White
+                        )
+                    } else {
+                        Icon(
+                            imageVector = Icons.Default.Refresh,
+                            contentDescription = "Vérifier",
+                            modifier = Modifier.padding(end = 8.dp)
+                        )
+                    }
+                    Text(text = "Vérifier l'état des poubelles")
                 }
+            }
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            Column(modifier = Modifier.weight(0.65f)) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(bottom = 8.dp),
+                    horizontalArrangement = Arrangement.SpaceEvenly,
+                    verticalAlignment = Alignment.Bottom
+                ) {
+                    animatedFillLevels.forEachIndexed { index, fillLevel ->
+                        val trashColor = when (trashTypes[index]) {
+                            "Recyclable - Plastique" -> Color.Yellow
+                            "Recyclable - Verre" -> Color.Green
+                            "Recyclable - Métal" -> Color.Red
+                            "Recyclable - Carton/Papier" -> Color.Blue
+                            "Déchet Ménager" -> Color.Gray
+                            "Compost" -> Color(0xFF8B4513)
+                            else -> Color.DarkGray
+                        }
+
+                        TrashCan(
+                            fillLevel = fillLevel,
+                            color = trashColor,
+                            name = "${trashNames[index]}\n(${trashTypes[index]})",
+                            itemCount = trashContents[index].size,
+                            onClick = {
+                                selectedBox = index
+                                editedName = trashNames[index]
+                                editedType = trashTypes[index]
+                                showDialogInfoPoubelle = true
+                            },
+                            textColor = textColor
+                        )
+                    }
+                }
+            }
+
+            Button(
+                onClick = { onScanClick() },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 8.dp)
+            ) {
+                Text(text = "Scanner un code-barres")
             }
         }
 
-        Button(
-            onClick = { onScanClick() },
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(8.dp)
-        ) {
-            Text(text = "Scanner un code-barres")
+        // Affichage du snackbar avec le statut
+        if (showStatusSnackbar && binStatus != null) {
+            Snackbar(
+                modifier = Modifier
+                    .padding(16.dp)
+                    .align(Alignment.BottomCenter)
+            ) {
+                Text(text = binStatus!!)
+            }
         }
+        if (showFullBinDialog) {
+            AlertDialog(
+                onDismissRequest = { showFullBinDialog = false },
+                icon = { Icon(Icons.Default.Warning, contentDescription = "Alerte") },
+                title = { Text("Poubelle pleine") },
+                text = { Text("Une poubelle est pleine et nécessite d'être vidée.") },
+                confirmButton = {
+                    Button(onClick = { showFullBinDialog = false }) {
+                        Text("Compris")
+                    }
+                }
+            )
+        }
+
     }
 
     if (showDialogInfoPoubelle) {
@@ -347,9 +432,5 @@ fun TrashCan(
                 maxLines = 3
             )
         }
-
     }
 }
-
-
-

@@ -5,17 +5,20 @@ import org.eclipse.paho.client.mqttv3.persist.MemoryPersistence;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
-
+import java.util.Timer;
+import java.util.TimerTask;
 
 @Service
 public class MQTTService implements MqttCallback {
 
-    private static final String BROKER_URL = "tcp://10.190.184.90:1883";
+    private static final String BROKER_URL = "tcp://localhost:1883";
     private static final String CLIENT_ID = "SpringBootPublisher";
     private static final String TOPIC = "products/info";
+    private static final long FULL_STATE_DURATION = 10000; // 10 secondes en millisecondes
 
     private MqttClient client;
     private String lastMessage = "Unknown";
+    private Timer fullStateTimer;
 
     public String getLastMessage() {
         if ("Full".equalsIgnoreCase(lastMessage)) {
@@ -24,7 +27,6 @@ public class MQTTService implements MqttCallback {
             return "État de la poubelle inconnu";
         }
     }
-
 
     public MQTTService() {
         try {
@@ -41,6 +43,9 @@ public class MQTTService implements MqttCallback {
             // Subscribe au topic pour écouter les messages
             client.subscribe(TOPIC);
             System.out.println("✅ Connecté au broker MQTT et abonné au topic " + TOPIC);
+
+            // Initialiser le timer
+            fullStateTimer = new Timer();
         } catch (MqttException e) {
             System.err.println("❌ Erreur de connexion au broker MQTT: " + e.getMessage());
             e.printStackTrace();
@@ -70,7 +75,30 @@ public class MQTTService implements MqttCallback {
     public void messageArrived(String topic, MqttMessage message) {
         String msg = new String(message.getPayload());
         System.out.println("📥 Message reçu sur le topic " + topic + ": " + msg);
-        lastMessage = msg;
+
+        // Si le message est "Full", le sauvegarder mais programmer sa réinitialisation après 10 secondes
+        if ("Full".equalsIgnoreCase(msg)) {
+            lastMessage = msg;
+
+            // Annuler tout timer existant
+            if (fullStateTimer != null) {
+                fullStateTimer.cancel();
+                fullStateTimer = new Timer();
+            }
+
+            // Programmer la réinitialisation après 10 secondes
+            fullStateTimer.schedule(new TimerTask() {
+                @Override
+                public void run() {
+                    lastMessage = "Unknown";
+                    System.out.println("⏱️ État 'Full' réinitialisé après 10 secondes");
+                }
+            }, FULL_STATE_DURATION);
+
+            System.out.println("⏱️ L'état 'Full' sera maintenu pendant 10 secondes");
+        } else {
+            lastMessage = msg;
+        }
     }
 
     @Override
@@ -82,6 +110,4 @@ public class MQTTService implements MqttCallback {
     public void deliveryComplete(IMqttDeliveryToken token) {
         // Tu peux log ici si besoin
     }
-
-
 }
