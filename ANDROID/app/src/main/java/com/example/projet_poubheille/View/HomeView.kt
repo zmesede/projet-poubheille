@@ -1,6 +1,7 @@
 package com.example.projet_poubheille.View
 
 import PoubelleViewModel
+import android.icu.text.SimpleDateFormat
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -34,6 +35,8 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import kotlinx.coroutines.delay
+import java.util.Date
+import java.util.Locale
 
 @Composable
 fun HomeView(
@@ -46,6 +49,8 @@ fun HomeView(
     val textColor = if (isDarkTheme) Color.White else Color.Black
     val trashNames by viewModel.trashNames.collectAsState()
     val trashTypes by viewModel.trashTypes.collectAsState()
+    val history by viewModel.history.collectAsState()
+
 
     var selectedBox by remember { mutableStateOf(0) }
     var showDialogInfoPoubelle by remember { mutableStateOf(false) }
@@ -58,8 +63,11 @@ fun HomeView(
         val productName: String,
         val trashType: Int
     )
+    val recentHistory = history
+        .sortedByDescending { it.timestamp }
+        .take(3)
 
-    val recentHistory = listOf(
+    val recentHistoryMock = listOf(
         HistoryItem("28/04/2025", "Bouteille en plastique", 1),
         HistoryItem("27/04/2025", "Restes alimentaires", 2),
         HistoryItem("27/04/2025", "Canette", 3),
@@ -102,11 +110,42 @@ fun HomeView(
 
     Column(modifier = Modifier.fillMaxSize()) {
         if (scannedProducts.isNotEmpty()) {
-            Text(
-                text = "${scannedProducts.size} produit(s) scanné(s)",
-                modifier = Modifier.padding(16.dp),
-                style = MaterialTheme.typography.bodyLarge
-            )
+            LazyColumn(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(240.dp),          // Ajuste selon la taille de tes cartes
+                contentPadding = PaddingValues(vertical = 8.dp)
+            ) {
+                items(recentHistory) { scanned ->
+                    val dateStr = SimpleDateFormat(
+                        "dd/MM/yyyy HH:mm",
+                        Locale.getDefault()
+                    ).format(Date(scanned.timestamp))
+
+                    Card(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp, vertical = 4.dp),
+                        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
+                    ) {
+                        Column(modifier = Modifier.padding(12.dp)) {
+                            Text(
+                                text = scanned.product.name,
+                                style = MaterialTheme.typography.bodyLarge
+                            )
+                            Text(
+                                text = scanned.product.type,
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = Color.Blue
+                            )
+                            Text(
+                                text = dateStr,
+                                style = MaterialTheme.typography.bodySmall
+                            )
+                        }
+                    }
+                }
+            }
         } else {
             // Historique récent (mocké)
             Text(
@@ -121,7 +160,7 @@ fun HomeView(
                     .height(historyMaxHeight),
                 contentPadding = PaddingValues(vertical = 8.dp)
             ) {
-                items(recentHistory) { item ->
+                items(recentHistoryMock) { item ->
                     Card(
                         modifier = Modifier
                             .fillMaxWidth()
