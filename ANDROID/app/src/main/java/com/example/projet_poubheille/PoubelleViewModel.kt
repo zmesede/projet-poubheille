@@ -1,7 +1,6 @@
 import android.app.Application
 import android.content.Context
 import androidx.lifecycle.AndroidViewModel
-import com.example.projet_poubheille.View.Product
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -26,13 +25,6 @@ class PoubelleViewModel(application: Application) : AndroidViewModel(application
     )
     val trashTypes: StateFlow<List<String>> = _trashTypes.asStateFlow()
 
-    private val _history = MutableStateFlow<List<ScannedProduct>>(emptyList())
-    val history: StateFlow<List<ScannedProduct>> = _history.asStateFlow()
-
-    fun addScan(product: Product) {
-        _history.value = listOf(ScannedProduct(product)) + _history.value
-    }
-
     fun updateTrash(index: Int, newName: String, newType: String) {
         val updatedNames = _trashNames.value.toMutableList()
         val updatedTypes = _trashTypes.value.toMutableList()
@@ -55,7 +47,3 @@ class PoubelleViewModel(application: Application) : AndroidViewModel(application
         return prefs.getString(key, null)?.split("|")
     }
 }
-data class ScannedProduct(
-    val product: Product,
-    val timestamp: Long = System.currentTimeMillis()
-)
