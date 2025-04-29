@@ -22,7 +22,9 @@ import androidx.navigation.NavController
 import kotlinx.coroutines.delay
 import androidx.lifecycle.viewmodel.compose.viewModel
 
-@OptIn(ExperimentalMaterial3Api::class)
+
+
+
 @Composable
 fun HomeView(
     navController: NavController,
@@ -127,7 +129,7 @@ fun HomeView(
             onClick = { onScanClick() },
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(16.dp)
+                .padding(8.dp)
         ) {
             Text(text = "Scanner un code-barres")
         }
@@ -270,6 +272,5 @@ fun TrashCan(
         )
     }
 }
-
 
 
