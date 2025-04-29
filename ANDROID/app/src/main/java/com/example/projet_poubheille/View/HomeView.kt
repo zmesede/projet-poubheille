@@ -32,8 +32,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import coil.compose.AsyncImage
 import com.example.projet_poubheille.api.TrashStatusService
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -99,15 +101,7 @@ fun HomeView(
 
     Box(modifier = Modifier.fillMaxSize()) {
         Column(modifier = Modifier.fillMaxSize()) {
-            if (scannedProducts.isNotEmpty()) {
-                Text(
-                    text = "${scannedProducts.size} produit(s) scanné(s)",
-                    modifier = Modifier.padding(16.dp),
-                    style = MaterialTheme.typography.bodyLarge
-                )
-            }
             Spacer(modifier = Modifier.height(8.dp))
-
             // Bouton de vérification de l'état des poubelles
             Button(
                 onClick = {
@@ -156,6 +150,68 @@ fun HomeView(
                     }
                     Text(text = "Vérifier l'état des poubelles")
                 }
+            }
+
+            Spacer(modifier = Modifier.height(8.dp))
+            // Affichage des 3 derniers produits scannés
+            if (scannedProducts.isNotEmpty()) {
+                Spacer(modifier = Modifier.height(16.dp))
+                Text(
+                    text = "Derniers produits scannés:",
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.padding(horizontal = 16.dp)
+                )
+
+                // Prendre les 3 derniers produits (ou moins s'il y en a moins)
+                val recentProducts = scannedProducts.takeLast(minOf(3, scannedProducts.size))
+
+                Column(
+                    modifier = Modifier
+                        .padding(horizontal = 16.dp, vertical = 8.dp)
+                ) {
+                    recentProducts.forEach { product ->
+                        Card(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 4.dp),
+                            shape = RoundedCornerShape(8.dp),
+                            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+                        ) {
+                            Row(
+                                modifier = Modifier
+                                    .padding(8.dp)
+                                    .fillMaxWidth(),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                product.imageUrl?.let {
+                                    AsyncImage(
+                                        model = it,
+                                        contentDescription = "Image du produit",
+                                        modifier = Modifier
+                                            .size(40.dp)
+                                            .clip(RoundedCornerShape(4.dp)),
+                                        contentScale = ContentScale.Crop
+                                    )
+                                    Spacer(modifier = Modifier.width(8.dp))
+                                }
+
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(
+                                        text = product.name,
+                                        style = MaterialTheme.typography.bodyMedium
+                                    )
+                                    Text(
+                                        text = product.type,
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.primary
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(8.dp))
             }
 
             Spacer(modifier = Modifier.height(8.dp))
