@@ -22,7 +22,9 @@ import com.example.projet_poubheille.Navigation
 import kotlinx.coroutines.delay
 import androidx.lifecycle.viewmodel.compose.viewModel
 
-@OptIn(ExperimentalMaterial3Api::class)
+
+
+
 @Composable
 fun HomeView(
     navController: NavController,
@@ -156,10 +158,6 @@ fun HomeView(
         )
     }
 }
-
-
-
-
 
 @Composable
 fun TrashCan(
