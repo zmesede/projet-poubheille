@@ -1,5 +1,6 @@
 package com.example.projet_poubheille.View
 
+import PoubelleViewModel
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -14,6 +15,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
@@ -25,9 +28,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import kotlinx.coroutines.delay
 
@@ -90,14 +91,13 @@ fun HomeView(
                 style = MaterialTheme.typography.bodyLarge
             )
         }
-
         Spacer(modifier = Modifier.height(16.dp))
 
-        Column(modifier = Modifier.weight(1f)) {
+        Column(modifier = Modifier.weight(0.65f)) {
             Row(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(bottom = 32.dp),
+                    .padding(bottom = 8.dp),
                 horizontalArrangement = Arrangement.SpaceEvenly,
                 verticalAlignment = Alignment.Bottom
             ) {
@@ -123,14 +123,14 @@ fun HomeView(
                             editedType = trashTypes[index]
                             showDialogInfoPoubelle = true
                         },
-                        icon = {
+                        /*icon = {
                             Icon(
                                 imageVector = Icons.Default.Delete,
                                 contentDescription = "Poubelle",
                                 modifier = Modifier.size(24.dp),
                                 tint = Color.DarkGray
                             )
-                        },
+                        }*/
                         textColor = textColor
                     )
                 }
@@ -141,7 +141,7 @@ fun HomeView(
             onClick = { onScanClick() },
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(16.dp)
+                .padding(8.dp)
         ) {
             Text(text = "Scanner un code-barres")
         }
@@ -251,7 +251,6 @@ fun TrashCan(
     name: String,
     itemCount: Int,
     onClick: () -> Unit,
-    icon: @Composable (() -> Unit)? = null,
     textColor: Color
 ) {
     Column(
@@ -261,30 +260,40 @@ fun TrashCan(
             .clickable { onClick() }
             .padding(bottom = 16.dp)
     ) {
+        // Couvercle bombé avec poignée
+        Box(
+            modifier = Modifier
+                .width(110.dp)
+                .height(24.dp)
+                .clip(RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp))
+                .background(Color(0xFF444444))
+        ) {
+            Box(
+                modifier = Modifier
+                    .width(30.dp)
+                    .height(4.dp)
+                    .background(Color.Gray, RoundedCornerShape(2.dp))
+                    .align(Alignment.TopCenter)
+                    .offset(y = 4.dp)
+            )
+        }
+
+        // Corps de la poubelle
         Box(
             modifier = Modifier
                 .width(100.dp)
-                .height(300.dp)
-                .border(4.dp, textColor, RoundedCornerShape(8.dp))
-                .clip(RoundedCornerShape(8.dp))
+                .height(260.dp)
+                .border(2.dp, textColor, RoundedCornerShape(6.dp))
+                .clip(RoundedCornerShape(6.dp))
+                .background(Color.LightGray)
         ) {
             Canvas(modifier = Modifier.matchParentSize()) {
                 val fillHeight = size.height * fillLevel
                 drawRoundRect(
                     color = color,
                     size = androidx.compose.ui.geometry.Size(size.width, fillHeight),
-                    topLeft = androidx.compose.ui.geometry.Offset(0f, size.height - fillHeight),
+                    topLeft = androidx.compose.ui.geometry.Offset(0f, size.height - fillHeight)
                 )
-            }
-
-            if (icon != null) {
-                Box(
-                    modifier = Modifier
-                        .align(Alignment.Center)
-                        .padding(16.dp)
-                ) {
-                    icon()
-                }
             }
 
             if (itemCount > 0) {
@@ -305,11 +314,42 @@ fun TrashCan(
                 }
             }
         }
-        Text(
-            text = name,
-            color = Color.Black,
-            style = MaterialTheme.typography.bodyMedium,
-            textAlign = TextAlign.Center
+
+        // Pied de la poubelle
+        Box(
+            modifier = Modifier
+                .width(100.dp)
+                .height(8.dp)
+                .background(Color(0xFF444444), RoundedCornerShape(4.dp))
         )
+
+        // Pédale
+        Box(
+            modifier = Modifier
+                .offset(y = (-4).dp)
+                .width(32.dp)
+                .height(10.dp)
+                .background(Color.LightGray, RoundedCornerShape(4.dp))
+        )
+
+        Spacer(modifier = Modifier.height(4.dp))
+
+        Box(
+            modifier = Modifier
+                .height(50.dp) // Hauteur fixe (ajuste si besoin)
+                .padding(horizontal = 4.dp),
+            contentAlignment = Alignment.Center
+        ) { Row {  }
+            Text(
+                text = name,
+                color = textColor,
+                style = MaterialTheme.typography.bodySmall,
+                maxLines = 3
+            )
+        }
+
     }
 }
+
+
+
