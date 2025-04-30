@@ -1,5 +1,6 @@
 package com.projet.DropN.GoSpringAPI;
 
+import com.projet.DropN.GoSpringAPI.entity.Product;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 

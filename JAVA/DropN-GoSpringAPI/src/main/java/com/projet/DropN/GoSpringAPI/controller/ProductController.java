@@ -1,5 +1,9 @@
-package com.projet.DropN.GoSpringAPI;
+package com.projet.DropN.GoSpringAPI.controller;
 
+import com.projet.DropN.GoSpringAPI.entity.Product;
+import com.projet.DropN.GoSpringAPI.repository.ProductRepository;
+import com.projet.DropN.GoSpringAPI.service.MQTTService;
+import com.projet.DropN.GoSpringAPI.service.OpenFoodFactsService;
 import org.springframework.web.bind.annotation.*;
 import reactor.core.publisher.Mono;
 
