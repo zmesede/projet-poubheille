@@ -72,7 +72,10 @@ fun Navigation(
                 )
             }
             composable("StatisticsPage") {
-                StatisticView(navController = navController)
+                StatisticView(
+                    navController = navController,
+                    scannedProducts = scannedProducts
+                )
             }
             composable("SettingsPage") {
                 SettingsView(
