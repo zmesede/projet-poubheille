@@ -11,6 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.projet_poubheille.R
 
@@ -80,29 +81,35 @@ fun SettingsView(
 
         // Liens LinkedIn des membres
         Text("Membres de l’équipe :", color = textColor)
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(24.dp))
 
         val members = listOf(
-            "https://www.linkedin.com/in/r%C3%A9mi-hoched%C3%A9-6a2666217/",
-            "https://www.linkedin.com/in/ilan-hoquidant-b7a1a632b/",
-            "https://www.linkedin.com/in/nathan-maillard5/",
-            "https://www.linkedin.com/in/zacharie-sede-09b7a422a/"
+            Pair("https://www.linkedin.com/in/r%C3%A9mi-hoched%C3%A9-6a2666217/","Rémi HOCHEDE"),
+            Pair("https://www.linkedin.com/in/ilan-hoquidant-b7a1a632b/", "Ilan HOQUIDANT"),
+            Pair("https://www.linkedin.com/in/nathan-maillard5/","Nathan MAILLARD"),
+            Pair("https://www.linkedin.com/in/zacharie-sede-09b7a422a/","Zacharie SEDE")
         )
 
-        val membersName = listOf(
-            "Rémi HOCHEDE",
-            "Ilan HOQUIDANT",
-            "Nathan MAILLARD",
-            "Zacharie SEDE"
-        )
 
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(16.dp),
-            verticalAlignment = Alignment.CenterVertically
+        Row (
+            modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 8.dp),
+            horizontalArrangement = Arrangement.SpaceEvenly
         ) {
-            if (isDarkTheme) {
-                members.forEach { url ->
-                    Image(
+            members.forEach { (url,nom) ->
+                val nameParts = nom.split(" ", limit = 2)
+                val displayName = if (nameParts.size == 2) {
+                    "${nameParts[0]}\n${nameParts[1]}"
+                } else {
+                    nom
+                }
+                Column (
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    ){
+                        Spacer(modifier = Modifier.height(4.dp))
+                        if (isDarkTheme) {
+                        Image(
                         painter = painterResource(id = R.drawable.linkedin_logo_w),
                         contentDescription = "LinkedIn",
                         modifier = Modifier
@@ -111,10 +118,8 @@ fun SettingsView(
                                 val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
                                 context.startActivity(intent)
                             }
-                    )
-                }
-            } else {
-                members.forEach { url ->
+                    ) } else {
+
                     Image(
                         painter = painterResource(id = R.drawable.linkedin_logo_b),
                         contentDescription = "LinkedIn",
@@ -125,7 +130,13 @@ fun SettingsView(
                                 context.startActivity(intent)
                             }
                     )
-                }
+
+            }
+                    Spacer(modifier = Modifier.height(4.dp))
+
+                    Text(displayName, color = textColor, textAlign = TextAlign.Center)
+        }
             }
         }
-    }}
+    }
+}
