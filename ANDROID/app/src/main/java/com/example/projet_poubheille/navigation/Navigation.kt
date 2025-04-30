@@ -1,5 +1,7 @@
 package com.example.projet_poubheille.navigation
 
+import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.BarChart
@@ -21,6 +23,7 @@ import com.example.projet_poubheille.features.products.list.Product
 import com.example.projet_poubheille.features.settings.SettingsView
 import com.example.projet_poubheille.features.statistics.StatisticView
 
+@RequiresApi(Build.VERSION_CODES.O)
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun Navigation(
