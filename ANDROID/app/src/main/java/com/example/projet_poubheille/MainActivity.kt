@@ -12,8 +12,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.navigation.compose.rememberNavController
-import com.example.projet_poubheille.View.Product
-import com.example.projet_poubheille.ui.theme.ProjetpoubheilleTheme
+import com.example.projet_poubheille.features.products.list.Product
+import com.example.projet_poubheille.core.utils.ui.theme.ProjetpoubheilleTheme
 import com.journeyapps.barcodescanner.ScanContract
 import com.journeyapps.barcodescanner.ScanOptions
 

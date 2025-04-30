@@ -1,3 +1,5 @@
+package com.example.projet_poubheille.model
+
 import android.app.Application
 import android.content.Context
 import androidx.lifecycle.*

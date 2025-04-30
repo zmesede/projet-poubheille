@@ -1,6 +1,5 @@
-package com.example.projet_poubheille.View
+package com.example.projet_poubheille.features.home
 
-import PoubelleViewModel
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -12,7 +11,6 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.AlertDialog
@@ -36,7 +34,8 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import coil.compose.AsyncImage
-import com.example.projet_poubheille.api.TrashStatusService
+import com.example.projet_poubheille.features.products.list.Product
+import com.example.projet_poubheille.data.api.TrashStatusService
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 

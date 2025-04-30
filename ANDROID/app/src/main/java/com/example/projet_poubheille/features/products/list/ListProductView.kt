@@ -1,4 +1,4 @@
-package com.example.projet_poubheille.View
+package com.example.projet_poubheille.features.products.list
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn

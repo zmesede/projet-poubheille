@@ -2,7 +2,6 @@ package com.example.projet_poubheille
 
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AccessTime
 import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Settings
@@ -15,7 +14,12 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
-import com.example.projet_poubheille.View.*
+import com.example.projet_poubheille.features.home.HomeView
+import com.example.projet_poubheille.features.products.details.ProductView
+import com.example.projet_poubheille.features.products.list.ListProductView
+import com.example.projet_poubheille.features.products.list.Product
+import com.example.projet_poubheille.features.settings.SettingsView
+import com.example.projet_poubheille.features.statistics.StatisticView
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

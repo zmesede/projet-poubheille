@@ -1,4 +1,4 @@
-package com.example.projet_poubheille.View
+package com.example.projet_poubheille.features.statistics
 
 import android.content.Context
 import android.content.Intent
@@ -25,11 +25,9 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
 import androidx.core.view.drawToBitmap
 import androidx.navigation.NavController
+import com.example.projet_poubheille.features.products.list.Product
 import java.io.File
 import java.time.LocalDate
-import kotlin.math.PI
-import kotlin.math.cos
-import kotlin.math.sin
 
 @RequiresApi(Build.VERSION_CODES.O)
 @Composable

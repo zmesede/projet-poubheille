@@ -1,6 +1,5 @@
-package com.example.projet_poubheille.ui.theme
+package com.example.projet_poubheille.core.utils.ui.theme
 
-import android.app.Activity
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme

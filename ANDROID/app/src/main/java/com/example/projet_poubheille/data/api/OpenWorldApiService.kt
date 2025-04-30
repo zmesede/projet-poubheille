@@ -1,6 +1,5 @@
-package com.example.projet_poubheille.api
+package com.example.projet_poubheille.data.api
 
-import android.nfc.tech.NfcBarcode
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit

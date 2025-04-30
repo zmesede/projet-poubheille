@@ -1,4 +1,4 @@
-package com.example.projet_poubheille.View
+package com.example.projet_poubheille.features.scanner
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box

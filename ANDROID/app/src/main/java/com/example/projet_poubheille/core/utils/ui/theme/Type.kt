@@ -1,4 +1,4 @@
-package com.example.projet_poubheille.ui.theme
+package com.example.projet_poubheille.core.utils.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
