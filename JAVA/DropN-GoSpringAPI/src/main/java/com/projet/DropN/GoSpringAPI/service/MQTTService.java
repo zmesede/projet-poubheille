@@ -11,7 +11,7 @@ import java.util.TimerTask;
 @Service
 public class MQTTService implements MqttCallback {
 
-    private static final String BROKER_URL = "tcp://localhost:1883";
+    private static final String BROKER_URL = "tcp://10.28.162.90:1883";
     private static final String CLIENT_ID = "SpringBootPublisher";
     private static final String TOPIC = "products/info";
     private static final long FULL_STATE_DURATION = 10000; // 10 secondes en millisecondes
