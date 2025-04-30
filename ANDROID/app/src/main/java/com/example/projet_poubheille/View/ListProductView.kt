@@ -14,13 +14,15 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import coil.compose.AsyncImage
+import java.time.LocalDate
 
 data class Product(
     val barcode: String,
     val name: String,
     val description: String,
     val type: String,
-    val imageUrl: String? = null
+    val imageUrl: String? = null,
+    val date: LocalDate?=null
 )
 
 @Composable
