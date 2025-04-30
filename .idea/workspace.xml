@@ -9,16 +9,8 @@
     <option name="autoReloadType" value="NONE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="eadde4da-b2ec-44fb-abb0-4af67693c01e" name="Changes" comment="ajout mock liste produits des poubelle + initialisation HistoryView + Navigation">
-      <change afterPath="$PROJECT_DIR$/ANDROID/app/src/main/java/com/example/projet_poubheille/PoubelleDataStore.kt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ANDROID/app/src/main/java/com/example/projet_poubheille/PoubelleViewModel.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
+    <list default="true" id="eadde4da-b2ec-44fb-abb0-4af67693c01e" name="Changes" comment="merge pour pull request">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ANDROID/app/build.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/ANDROID/app/build.gradle.kts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ANDROID/app/src/main/java/com/example/projet_poubheille/MainActivity.kt" beforeDir="false" afterPath="$PROJECT_DIR$/ANDROID/app/src/main/java/com/example/projet_poubheille/MainActivity.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ANDROID/app/src/main/java/com/example/projet_poubheille/Navigation.kt" beforeDir="false" afterPath="$PROJECT_DIR$/ANDROID/app/src/main/java/com/example/projet_poubheille/Navigation.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ANDROID/app/src/main/java/com/example/projet_poubheille/View/HomeView.kt" beforeDir="false" afterPath="$PROJECT_DIR$/ANDROID/app/src/main/java/com/example/projet_poubheille/View/HomeView.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -66,28 +58,28 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Android App.app.executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.cidr.known.project.marker&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.readMode.enableVisualFormatting&quot;: &quot;true&quot;,
-    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
-    &quot;cf.first.check.clang-format&quot;: &quot;false&quot;,
-    &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;feature/design&quot;,
-    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Projets Android/projetpoubheille&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Android App.app.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.cidr.known.project.marker": "true",
+    "RunOnceActivity.readMode.enableVisualFormatting": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "cf.first.check.clang-format": "false",
+    "cidr.known.project.marker": "true",
+    "git-widget-placeholder": "#18 on feature/design",
+    "ignore.virus.scanning.warn.message": "true",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/Projets Android/projetpoubheille",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "preferences.pluginManager",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="RunManager" selected="Android App.app">
     <configuration name="ANDROID.projet-poubheille.app" type="AndroidRunConfigurationType" factoryName="Android App" activateToolWindowBeforeRun="false">
       <module name="ANDROID.projet-poubheille.app" />
@@ -478,7 +470,15 @@
       <option name="project" value="LOCAL" />
       <updated>1745584893161</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="merge pour pull request">
+      <option name="closed" value="true" />
+      <created>1746015731395</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1746015731395</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -488,6 +488,23 @@
     <MESSAGE value="changement mineurs" />
     <MESSAGE value="changement pour rebase" />
     <MESSAGE value="ajout mock liste produits des poubelle + initialisation HistoryView + Navigation" />
-    <option name="LAST_COMMIT_MESSAGE" value="ajout mock liste produits des poubelle + initialisation HistoryView + Navigation" />
+    <MESSAGE value="merge pour pull request" />
+    <option name="LAST_COMMIT_MESSAGE" value="merge pour pull request" />
+  </component>
+  <component name="play_dynamic_filters_status">
+    <option name="appIdToCheckInfo">
+      <map>
+        <entry key="com.example.projet_poubheille">
+          <value>
+            <CheckInfo lastCheckTimestamp="1746015696859" />
+          </value>
+        </entry>
+        <entry key="com.example.projet_poubheille.test">
+          <value>
+            <CheckInfo lastCheckTimestamp="1746015696862" />
+          </value>
+        </entry>
+      </map>
+    </option>
   </component>
 </project>
