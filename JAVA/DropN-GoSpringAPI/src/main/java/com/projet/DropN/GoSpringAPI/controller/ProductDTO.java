@@ -1,4 +1,4 @@
-    package com.projet.DropN.GoSpringAPI;
+    package com.projet.DropN.GoSpringAPI.controller;
 
     import lombok.AllArgsConstructor;
     import lombok.Data;

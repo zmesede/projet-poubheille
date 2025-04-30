@@ -1,8 +1,8 @@
-package com.projet.DropN.GoSpringAPI;
+package com.projet.DropN.GoSpringAPI.service;
 
+import com.projet.DropN.GoSpringAPI.controller.ProductDTO;
 import org.eclipse.paho.client.mqttv3.*;
 import org.eclipse.paho.client.mqttv3.persist.MemoryPersistence;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.util.Timer;
@@ -16,9 +16,9 @@ public class MQTTService implements MqttCallback {
     private static final String TOPIC = "products/info";
     private static final long FULL_STATE_DURATION = 10000; // 10 secondes en millisecondes
 
-    private MqttClient client;
-    private String lastMessage = "Unknown";
-    private Timer fullStateTimer;
+    public MqttClient client;
+    public String lastMessage = "Unknown";
+    public Timer fullStateTimer;
 
     public String getLastMessage() {
         if ("Full".equalsIgnoreCase(lastMessage)) {

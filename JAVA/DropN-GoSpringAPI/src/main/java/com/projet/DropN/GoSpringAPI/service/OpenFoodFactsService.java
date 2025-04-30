@@ -1,5 +1,8 @@
-package com.projet.DropN.GoSpringAPI;
+package com.projet.DropN.GoSpringAPI.service;
 
+import com.projet.DropN.GoSpringAPI.entity.Product;
+import com.projet.DropN.GoSpringAPI.repository.ProductRepository;
+import com.projet.DropN.GoSpringAPI.controller.ProductDTO;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
 import reactor.core.publisher.Mono;
@@ -14,9 +17,13 @@ public class OpenFoodFactsService {
     private final ProductRepository productRepository;
 
     public OpenFoodFactsService(ProductRepository productRepository) {
-        this.webClient = WebClient.builder().baseUrl("https://world.openfoodfacts.org/api/v2").build();
+        this.webClient = createWebClient();
         this.objectMapper = new ObjectMapper();
         this.productRepository = productRepository;
+    }
+
+    protected WebClient createWebClient() {
+        return WebClient.builder().baseUrl("https://world.openfoodfacts.org/api/v2").build();
     }
 
     public Mono<ProductDTO> getProductByBarcode(String barcode) {

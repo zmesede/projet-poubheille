@@ -1,4 +1,4 @@
-package com.projet.DropN.GoSpringAPI;
+package com.projet.DropN.GoSpringAPI.entity;
 
 import jakarta.persistence.*;
 import lombok.Data;

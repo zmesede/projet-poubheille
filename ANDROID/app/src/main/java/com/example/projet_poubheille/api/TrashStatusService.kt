@@ -17,7 +17,7 @@ interface TrashStatusApi {
  */
 object TrashStatusService {
     private val retrofit = Retrofit.Builder()
-        .baseUrl("https://ed08-93-27-53-219.ngrok-free.app")
+        .baseUrl("https://b4db-2a02-8440-9120-2a0d-a583-2d78-311c-221f.ngrok-free.app")
         .client(RetrofitInstance.client) // Réutilisation du client HTTP existant
         .addConverterFactory(ScalarsConverterFactory.create())
         .build()
