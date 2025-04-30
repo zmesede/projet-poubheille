@@ -32,6 +32,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import coil.compose.AsyncImage
@@ -109,7 +110,7 @@ fun ProductView(
             contentAlignment = Alignment.Center
         ) {
             when {
-                isLoading -> CircularProgressIndicator()
+                isLoading -> CircularProgressIndicator(modifier = Modifier.testTag("LoadingIndicator"))
 
                 errorMessage != null -> Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
