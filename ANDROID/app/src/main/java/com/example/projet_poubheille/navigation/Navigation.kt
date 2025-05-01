@@ -1,5 +1,6 @@
 package com.example.projet_poubheille.navigation
 
+import SettingsView
 import android.os.Build
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.padding
@@ -20,7 +21,6 @@ import com.example.projet_poubheille.features.home.HomeView
 import com.example.projet_poubheille.features.products.details.ProductView
 import com.example.projet_poubheille.features.products.list.ListProductView
 import com.example.projet_poubheille.features.products.list.Product
-import com.example.projet_poubheille.features.settings.SettingsView
 import com.example.projet_poubheille.features.statistics.StatisticView
 
 @RequiresApi(Build.VERSION_CODES.O)
